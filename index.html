@@ -3,151 +3,153 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Что нового почитать на weproject.media</title>
-<meta name="description" content="Что нового почитать на weproject.media">
+<title>Что нового почитать на сайте</title>
+<meta name="description" content="Подборка свежих материалов">
 <meta name="theme-color" content="#ededed">
-<meta property="og:title" content="Что нового почитать на weproject.media">
 <meta property="og:type" content="website">
+<meta property="og:title" content="Что нового почитать на сайте">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d7bfa'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 :root{
-  --bg:#ededed; --ink:#0b0b0c; --blue:#3d7bfa; --card:#fff;
+  --bg:#ededed; --ink:#0b0b0c; --blue:#3d7bfa;
   /* 1 «единица» = 1px макета шириной 1080; на телефоне масштабируется, на десктопе упирается в 520px */
   --u:calc(min(100vw, 520px) / 1080);
 }
 *{box-sizing:border-box;margin:0}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{
-  font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  color:var(--ink);background:var(--bg);
-  -webkit-font-smoothing:antialiased;
-  min-height:100svh;
-}
-.page{
-  max-width:520px;margin:0 auto;
-  padding:calc(96*var(--u)) calc(14*var(--u)) max(calc(56*var(--u)), env(safe-area-inset-bottom));
-}
+body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100svh}
+.page{max-width:520px;margin:0 auto;padding:calc(92*var(--u)) calc(68*var(--u)) max(calc(64*var(--u)), env(safe-area-inset-bottom))}
 
-.head{padding:0 calc(50*var(--u)) calc(70*var(--u))}
-.head h1{white-space:nowrap;
-  font-size:calc(92*var(--u));font-weight:800;line-height:.97;
-  letter-spacing:-.035em;text-transform:uppercase;
+.head{padding:0 0 calc(54*var(--u)) calc(8*var(--u))}
+.head h1{
+  white-space:nowrap;text-transform:uppercase;
+  font-size:calc(89*var(--u));font-weight:800;line-height:.99;
+  letter-spacing:-.045em;word-spacing:-.06em;
 }
 .pill{
-  display:inline-block;margin:calc(10*var(--u)) 0 0 calc(-8*var(--u));
-  padding:calc(14*var(--u)) calc(34*var(--u)) calc(20*var(--u));
+  display:inline-block;margin:calc(16*var(--u)) 0 0 calc(-8*var(--u));
+  padding:calc(12*var(--u)) calc(34*var(--u)) calc(18*var(--u));
   background:var(--blue);color:#fff;text-decoration:none;
-  font-size:calc(82*var(--u));font-weight:700;line-height:1.1;letter-spacing:-.025em;
-  border-radius:calc(58*var(--u));transform:rotate(-2deg);transform-origin:left center;
+  font-size:calc(80*var(--u));font-weight:700;line-height:1.1;letter-spacing:-.025em;
+  border-radius:calc(56*var(--u));transform:rotate(-1.5deg);transform-origin:left center;
   transition:transform .25s cubic-bezier(.2,.8,.2,1);
 }
-.pill:active{transform:rotate(-2deg) scale(.97)}
+.pill:active{transform:rotate(-1.5deg) scale(.97)}
 
-.list{display:grid;gap:calc(20*var(--u))}
+.list{display:grid;gap:calc(18*var(--u))}
 .card{
-  display:grid;grid-template-columns:1fr 37.5%;
-  
-  background:var(--card);border-radius:calc(27*var(--u));overflow:hidden;
-  color:inherit;text-decoration:none;
-  -webkit-tap-highlight-color:transparent;
+  display:block;background:#fff;border-radius:calc(24*var(--u));overflow:hidden;
+  color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent;
   transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
-  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 80ms);
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms);
 }
 .card:active{transform:scale(.985)}
+.card__pic{display:block;position:relative;aspect-ratio:943/405;background:#dfe3ea;overflow:hidden}
+.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card__title{
-  align-self:center;
-  padding:calc(26*var(--u)) calc(30*var(--u)) calc(26*var(--u)) calc(38*var(--u));
-  font-size:calc(39*var(--u));font-weight:650;line-height:1.16;letter-spacing:-.018em;
-  text-wrap:pretty;hyphens:manual;overflow-wrap:break-word;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;
+  display:block;padding:calc(28*var(--u)) calc(30*var(--u)) calc(32*var(--u));
+  font-size:calc(40*var(--u));font-weight:650;line-height:1.18;letter-spacing:-.015em;
+  text-wrap:pretty;overflow-wrap:break-word;
 }
-.card__pic{position:relative;background:#dfe3ea;aspect-ratio:6/5}
-.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-
-.foot{margin-top:calc(70*var(--u));text-align:center;font-size:max(12px, calc(30*var(--u)));color:#8a8a8e}
-.foot a{color:inherit;text-decoration:none;border-bottom:1px solid #c4c4c8}
+.sk .card__pic,.sk i{background:linear-gradient(100deg,#e4e6ea 30%,#f1f2f4 50%,#e4e6ea 70%);background-size:200% 100%;animation:sh 1.3s linear infinite}
+.sk i{display:block;height:calc(36*var(--u));border-radius:calc(8*var(--u));margin:calc(8*var(--u)) 0}
+.sk i+i{width:60%}
+.empty{text-align:center;color:#8a8a8e;padding:calc(60*var(--u)) 0;font-size:calc(38*var(--u))}
 
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.card,.pill{transition:none}}
-@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}.pill:hover{transform:rotate(-2deg) scale(1.03)}}
+@keyframes sh{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.card,.pill{transition:none}.sk .card__pic,.sk i{animation:none}}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}.pill:hover{transform:rotate(-1.5deg) scale(1.03)}}
 </style>
 </head>
 <body>
 <main class="page">
   <header class="head">
-    <h1>ЧТО НОВОГО<br>ПОЧИТАТЬ НА САЙТЕ</h1>
-    <a class="pill" href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a>
+    <h1 id="title">Что нового<br>почитать на сайте</h1>
+    <a class="pill" id="pill" href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a>
   </header>
-  <section class="list">
-      <a class="card" href="https://weproject.media/articles/detail/ot-khorvatii-do-kazakhstana-generalnyy-menedzher-sheraton-astana-o-lyubvi-k-astane-i-razvitii-gostin/" target="_blank" rel="noopener" style="--i:0">
-        <h2 class="card__title">От Хорватии до Казахстана: генеральный менеджер Sheraton Astana о любви к Астане и развитии гостиничного бизнеса</h2>
-        <span class="card__pic"><img src="img/50dfab4a65.webp" alt="" width="480" height="400" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/svetlana-sabikhan-o-karere-v-gr-razvitii-sensata-group-i-printsipakh-raboty-s-komandoy/" target="_blank" rel="noopener" style="--i:1">
-        <h2 class="card__title">Светлана Сабихан о карьере в GR, развитии Sensata Group и принципах работы с командой</h2>
-        <span class="card__pic"><img src="img/ea47ad2845.webp" alt="" width="480" height="400" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/chto-pomozhet-ostavatsya-vostrebovannym-spetsialistom-zhibek-abdikerim-o-glavnoy-investitsii-2027-go/" target="_blank" rel="noopener" style="--i:2">
-        <h2 class="card__title">Что поможет оставаться востребованным специалистом: Жибек Абдикерим о главной инвестиции 2027 года</h2>
-        <span class="card__pic"><img src="img/f56cf02cc6.webp" alt="" width="480" height="400" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/kak-sostavit-vakansiyu-chtoby-poluchat-relevantnye-otkliki-9-rekomendatsiy-hr-spetsialistov/" target="_blank" rel="noopener" style="--i:3">
-        <h2 class="card__title">Как составить вакансию, чтобы получать релевантные отклики: 9 рекомендаций HR-специалистов</h2>
-        <span class="card__pic"><img src="img/4035dd13fc.webp" alt="" width="480" height="400" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/" target="_blank" rel="noopener" style="--i:4">
-        <h2 class="card__title">Куратор музея Миффи Йоланда ван ден Берг о том, как создать музей, куда дети хотят вернуться</h2>
-        <span class="card__pic"><img src="img/127eebe064.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/kak-menyaetsya-reklamnyy-rynok-tsentralnoy-azii-intervyu-s-prezidentom-tsara-viktorom-eliseevym/" target="_blank" rel="noopener" style="--i:5">
-        <h2 class="card__title">Как меняется рекламный рынок Центральной Азии: интервью с президентом ЦАРА Виктором Елисеевым</h2>
-        <span class="card__pic"><img src="img/3a26e793fc.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/talgat-dosanov-o-tom-kak-kazakhstanu-iz-postavshchika-syrya-stat-postavshchikom-tekhnologiy-i-pochem/" target="_blank" rel="noopener" style="--i:6">
-        <h2 class="card__title">Талгат Досанов о том, как Казахстану из поставщика сырья стать поставщиком технологий и почему доверие — главная валюта</h2>
-        <span class="card__pic"><img src="img/c0fcb10c26.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/9-besplatnykh-mba-kursov-i-biznes-programm-ot-vedushchikh-universitetov/" target="_blank" rel="noopener" style="--i:7">
-        <h2 class="card__title">9 бесплатных MBA-курсов и бизнес-программ от ведущих университетов</h2>
-        <span class="card__pic"><img src="img/6702298170.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/10-kyrgyzstanok-kotorymi-my-gordilis-v-2026-godu/" target="_blank" rel="noopener" style="--i:8">
-        <h2 class="card__title">9 кыргызстанок, которыми мы гордились в 2026 году</h2>
-        <span class="card__pic"><img src="img/a31fa9c12d.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/dushanbe-delayut-oni-20-predprinimateley-chi-proekty-my-zapomnili-v-2026-godu/" target="_blank" rel="noopener" style="--i:9">
-        <h2 class="card__title">Бизнес с местным акцентом: 20 предпринимателей Душанбе, за проектами которых мы следили в 2026 году</h2>
-        <span class="card__pic"><img src="img/484efb03a0.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/10-nauchnykh-startapov-iz-tsentralnoy-azii/" target="_blank" rel="noopener" style="--i:10">
-        <h2 class="card__title">10 научных стартапов из Центральной Азии</h2>
-        <span class="card__pic"><img src="img/551352e316.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/sportsmeny-goda-s-neveroyatnoy-kharizmoy-8-muzhchin-iz-tsentralnoy-azii-v-kotorykh-nevozmozhno-ne-vl/" target="_blank" rel="noopener" style="--i:11">
-        <h2 class="card__title">Спортсмены года с невероятной харизмой: 8 мужчин из Центральной Азии, в которых невозможно не влюбиться</h2>
-        <span class="card__pic"><img src="img/cc53fff41a.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/dobrye-dela-2026-goda-zhiteli-tashkenta-o-kotorykh-stoit-znat/" target="_blank" rel="noopener" style="--i:12">
-        <h2 class="card__title">Добрые дела 2026 года: жители Ташкента, о которых стоит знать</h2>
-        <span class="card__pic"><img src="img/885c8cfb81.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/9-filmov-i-multfilmov-o-zhenskoy-druzhbe-kotorye-sogreyut-luchshe-pleda-i-kakao/" target="_blank" rel="noopener" style="--i:13">
-        <h2 class="card__title">9 фильмов и мультфильмов о женской дружбе, которые согреют лучше пледа и какао</h2>
-        <span class="card__pic"><img src="img/b5f2bab013.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/ot-aytmatova-do-dyuny-13-kinopremer-dekabrya-v-kazakhstane/" target="_blank" rel="noopener" style="--i:14">
-        <h2 class="card__title">От «Айтматова» до «Дюны»: 13 кинопремьер декабря в Казахстане</h2>
-        <span class="card__pic"><img src="img/63f2463120.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
-      <a class="card" href="https://weproject.media/articles/detail/ne-tolko-odin-doma-13-nebanalnykh-filmov-i-multfilmov-o-rozhdestve/" target="_blank" rel="noopener" style="--i:15">
-        <h2 class="card__title">Не только «Один дома»: 13 небанальных фильмов и мультфильмов о Рождестве</h2>
-        <span class="card__pic"><img src="img/d009cb475f.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
-      </a>
+  <section class="list" id="list" aria-live="polite">
+    <div class="card sk"><span class="card__pic"></span><span class="card__title"><i></i><i></i></span></div>
+    <div class="card sk" style="--i:1"><span class="card__pic"></span><span class="card__title"><i></i><i></i></span></div>
+    <div class="card sk" style="--i:2"><span class="card__pic"></span><span class="card__title"><i></i><i></i></span></div>
   </section>
-  <p class="foot"><a href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a></p>
 </main>
+
+<script src="assets/config.js"></script>
+<script>
+(() => {
+  const { SUPABASE_URL: URL_, SUPABASE_KEY: KEY, BUCKET } = window.WL;
+  const CACHE = 'wl:data:v1';
+  const $ = (id) => document.getElementById(id);
+
+  // Типографика: короткие слова не повисают в конце строки
+  const typo = (t) => t
+    .replace(/(^|[\s«(])([а-яёa-z\d]{1,2})\s+/gi, '$1$2 ')
+    .replace(/(^|[\s«(])([а-яёa-z\d]{1,2})\s+/gi, '$1$2 ')
+    .replace(/\s+([—–])\s/g, ' $1 ');
+
+  const imgUrl = (l) => l.image || (l.image_path ? `${URL_}/storage/v1/object/public/${BUCKET}/${l.image_path}` : '');
+
+  function render(data) {
+    const s = data.settings || {};
+    if (s.title) {
+      const h = $('title'); h.textContent = '';
+      s.title.split('|').forEach((line, i) => { if (i) h.append(document.createElement('br')); h.append(line.trim()); });
+      document.title = s.title.replace(/\s*\|\s*/g, ' ');
+    }
+    if (s.site) $('pill').textContent = s.site;
+    if (s.site_url && /^https?:\/\//.test(s.site_url)) $('pill').href = s.site_url;
+
+    const list = $('list'); list.textContent = '';
+    const links = data.links || [];
+    if (!links.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Скоро здесь появятся материалы'; list.append(p); return; }
+    links.forEach((l, i) => {
+      const a = document.createElement('a');
+      a.className = 'card'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+      a.style.setProperty('--i', Math.min(i, 8));
+      const pic = document.createElement('span'); pic.className = 'card__pic';
+      const src = imgUrl(l);
+      if (src) {
+        const im = document.createElement('img');
+        im.src = src; im.alt = ''; im.decoding = 'async';
+        if (i > 2) im.loading = 'lazy';
+        im.style.objectPosition = `${l.focus_x ?? 50}% ${l.focus_y ?? 35}%`;
+        pic.append(im);
+      }
+      const t = document.createElement('span'); t.className = 'card__title'; t.textContent = typo(l.title);
+      a.append(pic, t); list.append(a);
+    });
+  }
+
+  async function live() {
+    const h = { apikey: KEY };
+    const [lr, sr] = await Promise.all([
+      fetch(`${URL_}/rest/v1/links?select=url,title,image_path,focus_x,focus_y&order=position.asc`, { headers: h }),
+      fetch(`${URL_}/rest/v1/settings?select=title,site,site_url&id=eq.1`, { headers: h }),
+    ]);
+    if (!lr.ok || !sr.ok) throw new Error('api');
+    return { links: await lr.json(), settings: (await sr.json())[0] || {} };
+  }
+
+  const key = JSON.stringify;
+  let shown = '';
+  const show = (d) => { const k = key(d); if (k !== shown) { shown = k; render(d); } };
+
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
+  if (cached) show(cached);
+
+  live().then((d) => { show(d); try { localStorage.setItem(CACHE, key(d)); } catch (e) {} })
+    .catch(async () => {
+      if (cached) return;
+      try { show(await (await fetch('data/links.json', { cache: 'no-cache' })).json()); }
+      catch (e) { render({ links: [] }); }
+    });
+})();
+</script>
 </body>
 </html>

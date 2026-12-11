@@ -1,7 +1,0 @@
-{
-  "name": "mylink",
-  "private": true,
-  "type": "module",
-  "scripts": { "build": "node scripts/build.mjs" },
-  "dependencies": { "sharp": "^0.33.5" }
-}

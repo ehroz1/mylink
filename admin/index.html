@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ededed">
+<title>we-link · админка</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b0c'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Вход -->
+<section id="login" class="screen" hidden>
+  <form class="login" id="loginForm" autocomplete="on">
+    <div class="logo">we-link</div>
+    <h1>Вход в админку</h1>
+    <label>Логин<input id="lLogin" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Пароль<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lErr" role="alert"></p>
+    <button class="btn primary big" type="submit">Войти</button>
+  </form>
+</section>
+
+<!-- Приложение -->
+<section id="app" class="screen" hidden>
+  <header class="bar">
+    <div class="bar__in">
+      <div class="logo">we-link</div>
+      <div class="bar__r">
+        <a class="btn ghost sm" id="openSite" href="../" target="_blank" rel="noopener">Открыть страницу ↗</a>
+        <button class="btn ghost sm" id="logout">Выйти</button>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs">
+      <button data-tab="links" class="on">Ссылки</button>
+      <button data-tab="page">Страница</button>
+      <button data-tab="account">Доступ</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Ссылки -->
+    <section id="tab-links">
+      <div class="panel add">
+        <label class="lbl" for="urls">Добавить статьи</label>
+        <textarea id="urls" rows="4" placeholder="Вставьте ссылки на статьи — по одной на строку или списком. Заголовок и обложка подтянутся сами." spellcheck="false"></textarea>
+        <div class="row">
+          <button class="btn primary" id="addBtn">Добавить</button>
+          <span class="hint">Новые материалы встанут в начало списка</span>
+        </div>
+        <ul class="status" id="status"></ul>
+      </div>
+
+      <div class="listhead"><h2>На странице <span id="count" class="count"></span></h2></div>
+      <div id="cards" class="cards"></div>
+      <p class="muted center" id="emptyHint" hidden>Пока пусто — добавьте первую ссылку выше.</p>
+    </section>
+
+    <!-- Страница -->
+    <section id="tab-page" hidden>
+      <form class="panel form" id="pageForm">
+        <h2>Шапка страницы</h2>
+        <label>Заголовок
+          <textarea id="sTitle" rows="2" required></textarea>
+          <small>Две строки: перенос — клавишей Enter. Печатается заглавными.</small>
+        </label>
+        <label>Название сайта (синяя плашка)
+          <input id="sSite" required>
+        </label>
+        <label>Куда ведёт плашка
+          <input id="sSiteUrl" type="url" inputmode="url" placeholder="https://" required>
+        </label>
+        <div class="row"><button class="btn primary">Сохранить</button><span class="hint" id="pageMsg"></span></div>
+      </form>
+    </section>
+
+    <!-- Доступ -->
+    <section id="tab-account" hidden>
+      <form class="panel form" id="pwForm" autocomplete="off">
+        <h2>Мой пароль</h2>
+        <p class="muted">Вы вошли как <b id="meLogin"></b></p>
+        <label>Новый пароль<input id="pw1" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Повторите<input id="pw2" type="password" minlength="8" autocomplete="new-password" required></label>
+        <div class="row"><button class="btn primary">Сменить пароль</button><span class="hint" id="pwMsg"></span></div>
+      </form>
+
+      <div id="staffBox" hidden>
+        <div class="panel">
+          <h2>Сотрудники</h2>
+          <ul class="staff" id="staffList"></ul>
+        </div>
+        <form class="panel form" id="newUserForm" autocomplete="off">
+          <h2>Новый сотрудник</h2>
+          <label>Логин<input id="nuLogin" autocapitalize="none" spellcheck="false" placeholder="например, anna" required></label>
+          <label>Пароль
+            <span class="inline"><input id="nuPass" minlength="8" required><button type="button" class="btn ghost sm" id="genPass">Сгенерировать</button></span>
+          </label>
+          <div class="row"><button class="btn primary">Создать доступ</button><span class="hint" id="nuMsg"></span></div>
+          <div class="cred" id="cred" hidden>
+            <pre id="credText"></pre>
+            <button type="button" class="btn ghost sm" id="copyCred">Скопировать</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+</section>
+
+<!-- Редактор кадра -->
+<div class="modal" id="frameModal" hidden>
+  <div class="modal__box">
+    <h3>Положение кадра</h3>
+    <p class="muted">Потяните светлую рамку — так фото будет обрезано на странице.</p>
+    <div class="stage" id="stage"><img id="stageImg" alt="" draggable="false"><div class="win" id="win"></div></div>
+    <div class="row end">
+      <button class="btn ghost" id="frameCancel">Отмена</button>
+      <button class="btn primary" id="frameSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+
+<script src="../assets/config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

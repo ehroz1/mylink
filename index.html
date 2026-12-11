@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Что почитать на weproject.media</title>
+<meta name="description" content="Что почитать на weproject.media">
+<meta name="theme-color" content="#ededed">
+<meta property="og:title" content="Что почитать на weproject.media">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  --bg:#ededed; --ink:#0b0b0c; --blue:#3d7bfa; --card:#fff;
+  /* 1 «единица» = 1px макета шириной 1080; на телефоне масштабируется, на десктопе упирается в 520px */
+  --u:calc(min(100vw, 520px) / 1080);
+}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  min-height:100svh;
+}
+.page{
+  max-width:520px;margin:0 auto;
+  padding:calc(96*var(--u)) calc(14*var(--u)) max(calc(56*var(--u)), env(safe-area-inset-bottom));
+}
+
+.head{padding:0 calc(56*var(--u)) calc(70*var(--u))}
+.head h1{
+  font-size:calc(112*var(--u));font-weight:800;line-height:.97;
+  letter-spacing:-.035em;text-transform:uppercase;
+}
+.pill{
+  display:inline-block;margin:calc(10*var(--u)) 0 0 calc(-8*var(--u));
+  padding:calc(14*var(--u)) calc(34*var(--u)) calc(20*var(--u));
+  background:var(--blue);color:#fff;text-decoration:none;
+  font-size:calc(82*var(--u));font-weight:700;line-height:1.1;letter-spacing:-.025em;
+  border-radius:calc(58*var(--u));transform:rotate(-2deg);transform-origin:left center;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1);
+}
+.pill:active{transform:rotate(-2deg) scale(.97)}
+
+.list{display:grid;gap:calc(20*var(--u))}
+.card{
+  display:grid;grid-template-columns:1fr 37.5%;
+  min-height:calc(269*var(--u));
+  background:var(--card);border-radius:calc(27*var(--u));overflow:hidden;
+  color:inherit;text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s;
+  animation:rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*70ms + 80ms);
+}
+.card:active{transform:scale(.985)}
+.card__title{
+  align-self:center;
+  padding:calc(34*var(--u)) calc(30*var(--u)) calc(34*var(--u)) calc(38*var(--u));
+  font-size:calc(39*var(--u));font-weight:650;line-height:1.16;letter-spacing:-.018em;
+  text-wrap:pretty;hyphens:manual;overflow-wrap:break-word;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;
+}
+.card__pic{position:relative;background:#dfe3ea;min-height:100%}
+.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+
+.foot{margin-top:calc(70*var(--u));text-align:center;font-size:max(12px, calc(30*var(--u)));color:#8a8a8e}
+.foot a{color:inherit;text-decoration:none;border-bottom:1px solid #c4c4c8}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.card,.pill{transition:none}}
+@media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}.pill:hover{transform:rotate(-2deg) scale(1.03)}}
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="head">
+    <h1>ЧТО ПОЧИТАТЬ<br>НА САЙТЕ</h1>
+    <a class="pill" href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a>
+  </header>
+  <section class="list">
+      <a class="card" href="https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/" target="_blank" rel="noopener" style="--i:0">
+        <h2 class="card__title">Куратор музея Миффи Йоланда ван ден Берг о том, как создать музей, куда дети хотят вернуться</h2>
+        <span class="card__pic"><img src="img/127eebe064.jpg" alt="" width="400" height="300" decoding="async"></span>
+      </a>
+  </section>
+  <p class="foot"><a href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a></p>
+</main>
+</body>
+</html>

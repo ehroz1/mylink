@@ -1,0 +1,3 @@
+# Одна ссылка на строку. Строки с # игнорируются.
+# После изменения запусти:  node scripts/build.mjs
+https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/

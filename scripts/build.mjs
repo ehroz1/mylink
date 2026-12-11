@@ -1,0 +1,98 @@
+// Собирает index.html из links.txt: тянет заголовок и обложку каждой статьи.
+// Запуск: node scripts/build.mjs   (нужен Node 18+, зависимостей нет)
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
+
+const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+function decode(s) {
+  const named = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', laquo: '«', raquo: '»', ndash: '–', mdash: '—', hellip: '…' };
+  return s
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d))
+    .replace(/&([a-z]+);/gi, (m, n) => named[n.toLowerCase()] ?? m);
+}
+
+function meta(html, key) {
+  for (const tag of html.match(/<meta\b[^>]*>/gi) || []) {
+    const k = /(?:property|name)\s*=\s*["']([^"']+)["']/i.exec(tag)?.[1]?.toLowerCase();
+    if (k !== key) continue;
+    const v = /content\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(tag);
+    if (v) return decode(v[1] ?? v[2]).replace(/\s+/g, ' ').trim();
+  }
+  return '';
+}
+
+async function get(url) {
+  const r = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'ru,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r;
+}
+
+async function readArticle(url) {
+  const html = await (await get(url)).text();
+  let title = meta(html, 'og:title') || meta(html, 'twitter:title');
+  if (!title) title = decode(/<title[^>]*>([\s\S]*?)<\/title>/i.exec(html)?.[1] ?? '').replace(/\s+/g, ' ').trim();
+  title = title.replace(/\s+[-–—|]\s+weproject\.media\s*$/i, '');
+  let image = meta(html, 'og:image') || meta(html, 'twitter:image');
+  if (!image) image = /<img\b[^>]*\bsrc\s*=\s*["']([^"']+\.(?:jpe?g|png|webp))["']/i.exec(html)?.[1] ?? '';
+  if (image) image = new URL(decode(image), url).href;
+  if (!title) throw new Error('не нашёл заголовок');
+  return { url, title, image };
+}
+
+async function saveImage(src, id) {
+  const r = await get(src);
+  const type = r.headers.get('content-type') || '';
+  const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : 'jpg';
+  const name = `${id}.${ext}`;
+  await writeFile(path.join(ROOT, 'img', name), Buffer.from(await r.arrayBuffer()));
+  return `img/${name}`;
+}
+
+const config = JSON.parse(await readFile(path.join(ROOT, 'config.json'), 'utf8'));
+const urls = (await readFile(path.join(ROOT, 'links.txt'), 'utf8'))
+  .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+
+await mkdir(path.join(ROOT, 'img'), { recursive: true });
+const cards = [];
+const keep = new Set();
+for (const url of urls) {
+  try {
+    const a = await readArticle(url);
+    const id = createHash('sha1').update(url).digest('hex').slice(0, 10);
+    let img = '';
+    if (a.image) {
+      try { img = await saveImage(a.image, id); keep.add(path.basename(img)); }
+      catch (e) { console.warn(`  ! фото не скачалось (${e.message}): ${a.image}`); }
+    }
+    cards.push({ ...a, img });
+    console.log(`✓ ${a.title}`);
+  } catch (e) {
+    console.warn(`✗ ${url} — ${e.message}`);
+  }
+}
+for (const f of await readdir(path.join(ROOT, 'img'))) if (!keep.has(f)) await rm(path.join(ROOT, 'img', f));
+
+const cardHtml = cards.map((c, i) => `      <a class="card" href="${esc(c.url)}" target="_blank" rel="noopener" style="--i:${i}">
+        <h2 class="card__title">${esc(c.title)}</h2>
+        <span class="card__pic">${c.img ? `<img src="${c.img}" alt="" width="400" height="300" ${i < 4 ? '' : 'loading="lazy" '}decoding="async">` : ''}</span>
+      </a>`).join('\n');
+
+// В title символ | — перенос строки
+const titleHtml = esc(config.title.toUpperCase()).replace(/\s*\|\s*/g, '<br>');
+
+const tpl = await readFile(path.join(ROOT, 'scripts', 'template.html'), 'utf8');
+const out = tpl
+  .replaceAll('{{PAGE_TITLE}}', esc(config.pageTitle))
+  .replaceAll('{{TITLE}}', titleHtml)
+  .replaceAll('{{SITE}}', esc(config.site))
+  .replaceAll('{{SITE_URL}}', esc(config.siteUrl))
+  .replace('{{CARDS}}', cardHtml);
+await writeFile(path.join(ROOT, 'index.html'), out);
+console.log(`\nГотово: index.html, карточек: ${cards.length}`);

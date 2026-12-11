@@ -4,6 +4,7 @@ import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36';
@@ -28,6 +29,12 @@ function meta(html, key) {
   return '';
 }
 
+// Типографика: короткие слова и числа не висят в конце строки, тире не начинает строку.
+const typo = (t) => t
+  .replace(/(^|[\s«(])([а-яёa-z\d]{1,2})\s+/gi, '$1$2\u00A0')
+  .replace(/(^|[\s«(])([а-яёa-z\d]{1,2})\s+/gi, '$1$2\u00A0')
+  .replace(/\s+([—–])\s/g, '\u00A0$1 ');
+
 async function get(url) {
   const r = await fetch(url, { headers: { 'user-agent': UA, 'accept-language': 'ru,en;q=0.8' }, redirect: 'follow', signal: AbortSignal.timeout(25000) });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
@@ -46,12 +53,16 @@ async function readArticle(url) {
   return { url, title, image };
 }
 
+// Скачивает обложку и ужимает под карточку: до 560px по большей стороне, WebP.
+// Карточка на телефоне ~140px шириной, 560px хватает и для экранов 3x.
 async function saveImage(src, id) {
   const r = await get(src);
-  const type = r.headers.get('content-type') || '';
-  const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : 'jpg';
-  const name = `${id}.${ext}`;
-  await writeFile(path.join(ROOT, 'img', name), Buffer.from(await r.arrayBuffer()));
+  const name = `${id}.webp`;
+  await sharp(Buffer.from(await r.arrayBuffer()))
+    .rotate()
+    .resize(560, 560, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality: 74, effort: 5 })
+    .toFile(path.join(ROOT, 'img', name));
   return `img/${name}`;
 }
 
@@ -80,8 +91,8 @@ for (const url of urls) {
 for (const f of await readdir(path.join(ROOT, 'img'))) if (!keep.has(f)) await rm(path.join(ROOT, 'img', f));
 
 const cardHtml = cards.map((c, i) => `      <a class="card" href="${esc(c.url)}" target="_blank" rel="noopener" style="--i:${i}">
-        <h2 class="card__title">${esc(c.title)}</h2>
-        <span class="card__pic">${c.img ? `<img src="${c.img}" alt="" width="400" height="300" ${i < 4 ? '' : 'loading="lazy" '}decoding="async">` : ''}</span>
+        <h2 class="card__title">${esc(typo(c.title))}</h2>
+        <span class="card__pic">${c.img ? `<img src="${c.img}" alt="" width="560" height="420" ${i < 4 ? '' : 'loading="lazy" '}decoding="async">` : ''}</span>
       </a>`).join('\n');
 
 // В title символ | — перенос строки

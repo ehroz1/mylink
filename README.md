@@ -4,8 +4,8 @@
 
 ## Как добавить статьи
 1. Допиши ссылки в `links.txt` (по одной на строку).
-2. `node scripts/build.mjs` — скрипт заберёт `og:title` и `og:image`, скачает обложки в `img/` и пересоберёт `index.html`.
+2. `npm run build` — скрипт заберёт `og:title` и `og:image`, скачает обложки в `img/` и пересоберёт `index.html`.
 3. Выложи папку на любой статический хостинг (GitHub Pages, Netlify, Cloudflare Pages…).
 
 Тексты заголовка и название сайта — в `config.json` (`|` в заголовке = перенос строки).
-Вёрстка — `scripts/template.html`. Зависимостей нет, нужен Node 18+.
+Вёрстка — `scripts/template.html`. Нужен Node 18+; перед первой сборкой — `npm install` (sharp сжимает обложки в WebP).

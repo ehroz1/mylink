@@ -49,7 +49,7 @@ body{
 .list{display:grid;gap:calc(20*var(--u))}
 .card{
   display:grid;grid-template-columns:1fr 37.5%;
-  min-height:calc(269*var(--u));
+  
   background:var(--card);border-radius:calc(27*var(--u));overflow:hidden;
   color:inherit;text-decoration:none;
   -webkit-tap-highlight-color:transparent;
@@ -59,13 +59,13 @@ body{
 .card:active{transform:scale(.985)}
 .card__title{
   align-self:center;
-  padding:calc(34*var(--u)) calc(30*var(--u)) calc(34*var(--u)) calc(38*var(--u));
+  padding:calc(26*var(--u)) calc(30*var(--u)) calc(26*var(--u)) calc(38*var(--u));
   font-size:calc(39*var(--u));font-weight:650;line-height:1.16;letter-spacing:-.018em;
   text-wrap:pretty;hyphens:manual;overflow-wrap:break-word;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;
 }
-.card__pic{position:relative;background:#dfe3ea;min-height:100%}
-.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.card__pic{position:relative;background:#dfe3ea;aspect-ratio:6/5}
+.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 
 .foot{margin-top:calc(70*var(--u));text-align:center;font-size:max(12px, calc(30*var(--u)));color:#8a8a8e}
 .foot a{color:inherit;text-decoration:none;border-bottom:1px solid #c4c4c8}
@@ -84,67 +84,67 @@ body{
   <section class="list">
       <a class="card" href="https://weproject.media/articles/detail/ot-khorvatii-do-kazakhstana-generalnyy-menedzher-sheraton-astana-o-lyubvi-k-astane-i-razvitii-gostin/" target="_blank" rel="noopener" style="--i:0">
         <h2 class="card__title">От Хорватии до Казахстана: генеральный менеджер Sheraton Astana о любви к Астане и развитии гостиничного бизнеса</h2>
-        <span class="card__pic"><img src="img/50dfab4a65.webp" alt="" width="560" height="420" decoding="async"></span>
+        <span class="card__pic"><img src="img/50dfab4a65.webp" alt="" width="480" height="400" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/svetlana-sabikhan-o-karere-v-gr-razvitii-sensata-group-i-printsipakh-raboty-s-komandoy/" target="_blank" rel="noopener" style="--i:1">
         <h2 class="card__title">Светлана Сабихан о карьере в GR, развитии Sensata Group и принципах работы с командой</h2>
-        <span class="card__pic"><img src="img/ea47ad2845.webp" alt="" width="560" height="420" decoding="async"></span>
+        <span class="card__pic"><img src="img/ea47ad2845.webp" alt="" width="480" height="400" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/chto-pomozhet-ostavatsya-vostrebovannym-spetsialistom-zhibek-abdikerim-o-glavnoy-investitsii-2027-go/" target="_blank" rel="noopener" style="--i:2">
         <h2 class="card__title">Что поможет оставаться востребованным специалистом: Жибек Абдикерим о главной инвестиции 2027 года</h2>
-        <span class="card__pic"><img src="img/f56cf02cc6.webp" alt="" width="560" height="420" decoding="async"></span>
+        <span class="card__pic"><img src="img/f56cf02cc6.webp" alt="" width="480" height="400" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/kak-sostavit-vakansiyu-chtoby-poluchat-relevantnye-otkliki-9-rekomendatsiy-hr-spetsialistov/" target="_blank" rel="noopener" style="--i:3">
         <h2 class="card__title">Как составить вакансию, чтобы получать релевантные отклики: 9 рекомендаций HR-специалистов</h2>
-        <span class="card__pic"><img src="img/4035dd13fc.webp" alt="" width="560" height="420" decoding="async"></span>
+        <span class="card__pic"><img src="img/4035dd13fc.webp" alt="" width="480" height="400" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/" target="_blank" rel="noopener" style="--i:4">
         <h2 class="card__title">Куратор музея Миффи Йоланда ван ден Берг о том, как создать музей, куда дети хотят вернуться</h2>
-        <span class="card__pic"><img src="img/127eebe064.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/127eebe064.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/kak-menyaetsya-reklamnyy-rynok-tsentralnoy-azii-intervyu-s-prezidentom-tsara-viktorom-eliseevym/" target="_blank" rel="noopener" style="--i:5">
         <h2 class="card__title">Как меняется рекламный рынок Центральной Азии: интервью с президентом ЦАРА Виктором Елисеевым</h2>
-        <span class="card__pic"><img src="img/3a26e793fc.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/3a26e793fc.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/talgat-dosanov-o-tom-kak-kazakhstanu-iz-postavshchika-syrya-stat-postavshchikom-tekhnologiy-i-pochem/" target="_blank" rel="noopener" style="--i:6">
         <h2 class="card__title">Талгат Досанов о том, как Казахстану из поставщика сырья стать поставщиком технологий и почему доверие — главная валюта</h2>
-        <span class="card__pic"><img src="img/c0fcb10c26.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/c0fcb10c26.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/9-besplatnykh-mba-kursov-i-biznes-programm-ot-vedushchikh-universitetov/" target="_blank" rel="noopener" style="--i:7">
         <h2 class="card__title">9 бесплатных MBA-курсов и бизнес-программ от ведущих университетов</h2>
-        <span class="card__pic"><img src="img/6702298170.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/6702298170.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/10-kyrgyzstanok-kotorymi-my-gordilis-v-2026-godu/" target="_blank" rel="noopener" style="--i:8">
         <h2 class="card__title">9 кыргызстанок, которыми мы гордились в 2026 году</h2>
-        <span class="card__pic"><img src="img/a31fa9c12d.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/a31fa9c12d.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/dushanbe-delayut-oni-20-predprinimateley-chi-proekty-my-zapomnili-v-2026-godu/" target="_blank" rel="noopener" style="--i:9">
         <h2 class="card__title">Бизнес с местным акцентом: 20 предпринимателей Душанбе, за проектами которых мы следили в 2026 году</h2>
-        <span class="card__pic"><img src="img/484efb03a0.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/484efb03a0.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/10-nauchnykh-startapov-iz-tsentralnoy-azii/" target="_blank" rel="noopener" style="--i:10">
         <h2 class="card__title">10 научных стартапов из Центральной Азии</h2>
-        <span class="card__pic"><img src="img/551352e316.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/551352e316.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/sportsmeny-goda-s-neveroyatnoy-kharizmoy-8-muzhchin-iz-tsentralnoy-azii-v-kotorykh-nevozmozhno-ne-vl/" target="_blank" rel="noopener" style="--i:11">
         <h2 class="card__title">Спортсмены года с невероятной харизмой: 8 мужчин из Центральной Азии, в которых невозможно не влюбиться</h2>
-        <span class="card__pic"><img src="img/cc53fff41a.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/cc53fff41a.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/dobrye-dela-2026-goda-zhiteli-tashkenta-o-kotorykh-stoit-znat/" target="_blank" rel="noopener" style="--i:12">
         <h2 class="card__title">Добрые дела 2026 года: жители Ташкента, о которых стоит знать</h2>
-        <span class="card__pic"><img src="img/885c8cfb81.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/885c8cfb81.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/9-filmov-i-multfilmov-o-zhenskoy-druzhbe-kotorye-sogreyut-luchshe-pleda-i-kakao/" target="_blank" rel="noopener" style="--i:13">
         <h2 class="card__title">9 фильмов и мультфильмов о женской дружбе, которые согреют лучше пледа и какао</h2>
-        <span class="card__pic"><img src="img/b5f2bab013.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/b5f2bab013.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/ot-aytmatova-do-dyuny-13-kinopremer-dekabrya-v-kazakhstane/" target="_blank" rel="noopener" style="--i:14">
         <h2 class="card__title">От «Айтматова» до «Дюны»: 13 кинопремьер декабря в Казахстане</h2>
-        <span class="card__pic"><img src="img/63f2463120.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/63f2463120.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
       <a class="card" href="https://weproject.media/articles/detail/ne-tolko-odin-doma-13-nebanalnykh-filmov-i-multfilmov-o-rozhdestve/" target="_blank" rel="noopener" style="--i:15">
         <h2 class="card__title">Не только «Один дома»: 13 небанальных фильмов и мультфильмов о Рождестве</h2>
-        <span class="card__pic"><img src="img/d009cb475f.webp" alt="" width="560" height="420" loading="lazy" decoding="async"></span>
+        <span class="card__pic"><img src="img/d009cb475f.webp" alt="" width="480" height="400" loading="lazy" decoding="async"></span>
       </a>
   </section>
   <p class="foot"><a href="https://weproject.media" target="_blank" rel="noopener">weproject.media</a></p>

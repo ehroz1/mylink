@@ -53,14 +53,25 @@ async function readArticle(url) {
   return { url, title, image };
 }
 
-// Скачивает обложку и ужимает под карточку: до 560px по большей стороне, WebP.
-// Карточка на телефоне ~140px шириной, 560px хватает и для экранов 3x.
-async function saveImage(src, id) {
+// Скачивает обложку и кадрирует под карточку (6:5) с упором на людей/лица, WebP.
+// Карточка на телефоне ~140px шириной, 480px хватает и для экранов 3x.
+const PIC_W = 480, PIC_H = 400;
+async function saveImage(src, id, focus) {
   const r = await get(src);
   const name = `${id}.webp`;
-  await sharp(Buffer.from(await r.arrayBuffer()))
-    .rotate()
-    .resize(560, 560, { fit: 'inside', withoutEnlargement: true })
+  const buf = await sharp(Buffer.from(await r.arrayBuffer())).rotate().toBuffer();
+  let img = sharp(buf);
+  if (focus) {
+    // Ручной кадр: окно нужной пропорции с центром в точке фокуса
+    const { width: w, height: h } = await sharp(buf).metadata();
+    const k = PIC_W / PIC_H;
+    const cw = Math.round(Math.min(w, h * k) * focus.z), ch = Math.round(Math.min(h, w / k) * focus.z);
+    const left = Math.max(0, Math.min(w - cw, Math.round(focus.fx * w - cw / 2)));
+    const top = Math.max(0, Math.min(h - ch, Math.round(focus.fy * h - ch / 2)));
+    img = img.extract({ left, top, width: cw, height: ch });
+  }
+  await img
+    .resize(PIC_W, PIC_H, { fit: 'cover', position: sharp.strategy.attention })
     .webp({ quality: 74, effort: 5 })
     .toFile(path.join(ROOT, 'img', name));
   return `img/${name}`;
@@ -68,18 +79,24 @@ async function saveImage(src, id) {
 
 const config = JSON.parse(await readFile(path.join(ROOT, 'config.json'), 'utf8'));
 const urls = (await readFile(path.join(ROOT, 'links.txt'), 'utf8'))
-  .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  .split(/\r?\n/).map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))
+  .map((l) => {
+    // «ссылка | 0.3 0.5 0.8» — необязательно: точка фокуса (доли ширины, высоты) и приближение (1 = максимум кадра, 0.8 = ближе)
+    const [url, f] = l.split('|').map((x) => x.trim());
+    const [fx, fy, z] = (f || '').split(/\s+/).map(Number);
+    return { url, focus: Number.isFinite(fx) ? { fx, fy: Number.isFinite(fy) ? fy : 0.4, z: Number.isFinite(z) ? z : 1 } : null };
+  });
 
 await mkdir(path.join(ROOT, 'img'), { recursive: true });
 const cards = [];
 const keep = new Set();
-for (const url of urls) {
+for (const { url, focus } of urls) {
   try {
     const a = await readArticle(url);
     const id = createHash('sha1').update(url).digest('hex').slice(0, 10);
     let img = '';
     if (a.image) {
-      try { img = await saveImage(a.image, id); keep.add(path.basename(img)); }
+      try { img = await saveImage(a.image, id, focus); keep.add(path.basename(img)); }
       catch (e) { console.warn(`  ! фото не скачалось (${e.message}): ${a.image}`); }
     }
     cards.push({ ...a, img });
@@ -92,7 +109,7 @@ for (const f of await readdir(path.join(ROOT, 'img'))) if (!keep.has(f)) await r
 
 const cardHtml = cards.map((c, i) => `      <a class="card" href="${esc(c.url)}" target="_blank" rel="noopener" style="--i:${i}">
         <h2 class="card__title">${esc(typo(c.title))}</h2>
-        <span class="card__pic">${c.img ? `<img src="${c.img}" alt="" width="560" height="420" ${i < 4 ? '' : 'loading="lazy" '}decoding="async">` : ''}</span>
+        <span class="card__pic">${c.img ? `<img src="${c.img}" alt="" width="480" height="400" ${i < 4 ? '' : 'loading="lazy" '}decoding="async">` : ''}</span>
       </a>`).join('\n');
 
 // В title символ | — перенос строки

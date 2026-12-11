@@ -49,7 +49,7 @@ body{
 .list{display:grid;gap:calc(20*var(--u))}
 .card{
   display:grid;grid-template-columns:1fr 37.5%;
-  min-height:calc(269*var(--u));
+  
   background:var(--card);border-radius:calc(27*var(--u));overflow:hidden;
   color:inherit;text-decoration:none;
   -webkit-tap-highlight-color:transparent;
@@ -59,13 +59,13 @@ body{
 .card:active{transform:scale(.985)}
 .card__title{
   align-self:center;
-  padding:calc(34*var(--u)) calc(30*var(--u)) calc(34*var(--u)) calc(38*var(--u));
+  padding:calc(26*var(--u)) calc(30*var(--u)) calc(26*var(--u)) calc(38*var(--u));
   font-size:calc(39*var(--u));font-weight:650;line-height:1.16;letter-spacing:-.018em;
   text-wrap:pretty;hyphens:manual;overflow-wrap:break-word;
-  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden;
+  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;
 }
-.card__pic{position:relative;background:#dfe3ea;min-height:100%}
-.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.card__pic{position:relative;background:#dfe3ea;aspect-ratio:6/5}
+.card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 
 .foot{margin-top:calc(70*var(--u));text-align:center;font-size:max(12px, calc(30*var(--u)));color:#8a8a8e}
 .foot a{color:inherit;text-decoration:none;border-bottom:1px solid #c4c4c8}

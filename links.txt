@@ -1,18 +1,18 @@
 # Одна ссылка на строку. Строки с # игнорируются.
-# После изменения запусти:  node scripts/build.mjs
+# После изменения запусти:  npm run build   (после ссылки можно: «| x y zoom» — точка фокуса кадра, доли ширины/высоты, приближение 0.5–1)
 https://weproject.media/articles/detail/ot-khorvatii-do-kazakhstana-generalnyy-menedzher-sheraton-astana-o-lyubvi-k-astane-i-razvitii-gostin/
-https://weproject.media/articles/detail/svetlana-sabikhan-o-karere-v-gr-razvitii-sensata-group-i-printsipakh-raboty-s-komandoy/
+https://weproject.media/articles/detail/svetlana-sabikhan-o-karere-v-gr-razvitii-sensata-group-i-printsipakh-raboty-s-komandoy/ | 0.5 0.4
 https://weproject.media/articles/detail/chto-pomozhet-ostavatsya-vostrebovannym-spetsialistom-zhibek-abdikerim-o-glavnoy-investitsii-2027-go/
-https://weproject.media/articles/detail/kak-sostavit-vakansiyu-chtoby-poluchat-relevantnye-otkliki-9-rekomendatsiy-hr-spetsialistov/
+https://weproject.media/articles/detail/kak-sostavit-vakansiyu-chtoby-poluchat-relevantnye-otkliki-9-rekomendatsiy-hr-spetsialistov/ | 0.23 0.4
 https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/
-https://weproject.media/articles/detail/kak-menyaetsya-reklamnyy-rynok-tsentralnoy-azii-intervyu-s-prezidentom-tsara-viktorom-eliseevym/
+https://weproject.media/articles/detail/kak-menyaetsya-reklamnyy-rynok-tsentralnoy-azii-intervyu-s-prezidentom-tsara-viktorom-eliseevym/ | 0.52 0.5
 https://weproject.media/articles/detail/talgat-dosanov-o-tom-kak-kazakhstanu-iz-postavshchika-syrya-stat-postavshchikom-tekhnologiy-i-pochem/
 https://weproject.media/articles/detail/9-besplatnykh-mba-kursov-i-biznes-programm-ot-vedushchikh-universitetov/
-https://weproject.media/articles/detail/10-kyrgyzstanok-kotorymi-my-gordilis-v-2026-godu/
-https://weproject.media/articles/detail/dushanbe-delayut-oni-20-predprinimateley-chi-proekty-my-zapomnili-v-2026-godu/
-https://weproject.media/articles/detail/10-nauchnykh-startapov-iz-tsentralnoy-azii/
-https://weproject.media/articles/detail/sportsmeny-goda-s-neveroyatnoy-kharizmoy-8-muzhchin-iz-tsentralnoy-azii-v-kotorykh-nevozmozhno-ne-vl/
-https://weproject.media/articles/detail/dobrye-dela-2026-goda-zhiteli-tashkenta-o-kotorykh-stoit-znat/
+https://weproject.media/articles/detail/10-kyrgyzstanok-kotorymi-my-gordilis-v-2026-godu/ | 0.26 0.4
+https://weproject.media/articles/detail/dushanbe-delayut-oni-20-predprinimateley-chi-proekty-my-zapomnili-v-2026-godu/ | 0.82 0.4 0.8
+https://weproject.media/articles/detail/10-nauchnykh-startapov-iz-tsentralnoy-azii/ | 0.88 0.5
+https://weproject.media/articles/detail/sportsmeny-goda-s-neveroyatnoy-kharizmoy-8-muzhchin-iz-tsentralnoy-azii-v-kotorykh-nevozmozhno-ne-vl/ | 0.87 0.4 0.8
+https://weproject.media/articles/detail/dobrye-dela-2026-goda-zhiteli-tashkenta-o-kotorykh-stoit-znat/ | 0.66 0.4
 https://weproject.media/articles/detail/9-filmov-i-multfilmov-o-zhenskoy-druzhbe-kotorye-sogreyut-luchshe-pleda-i-kakao/
-https://weproject.media/articles/detail/ot-aytmatova-do-dyuny-13-kinopremer-dekabrya-v-kazakhstane/
+https://weproject.media/articles/detail/ot-aytmatova-do-dyuny-13-kinopremer-dekabrya-v-kazakhstane/ | 0.36 0.45
 https://weproject.media/articles/detail/ne-tolko-odin-doma-13-nebanalnykh-filmov-i-multfilmov-o-rozhdestve/

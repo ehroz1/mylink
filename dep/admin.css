@@ -111,3 +111,24 @@ textarea{resize:vertical;min-height:48px}
 }
 
 .small{font-size:13px;text-align:center}
+
+/* проекты и статистика */
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{appearance:none;border:0;background:#f1f1f3;border-radius:999px;padding:8px 14px;font-weight:600;cursor:pointer}
+.chip.sel{background:var(--ink);color:#fff}
+.chip .dot{color:#2dbb5d;margin-right:6px}
+select{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;font-size:15px;font-weight:600}
+.chk{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.chk input{width:20px;height:20px;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.tile{background:#f6f6f7;border-radius:14px;padding:14px;display:grid;gap:2px}
+.tile b{font-size:26px;letter-spacing:-.02em}.tile span{color:var(--mut);font-size:13px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:8px}
+.chart .col{flex:1;max-width:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:1px;height:100%;min-width:0}
+.chart .v{background:#c9d8fb;border-radius:3px 3px 0 0;min-height:0}
+.chart .k{background:var(--blue);border-radius:3px 3px 0 0}
+.rank{display:grid;gap:8px}
+.rank .r{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:8px 10px;background:#f6f6f7;border-radius:10px}
+.rank .r span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank .r b{flex:none}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(4,1fr)}}

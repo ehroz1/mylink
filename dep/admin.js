@@ -77,6 +77,9 @@ const fn = (name, body) => api(`/functions/v1/${name}`, { method: 'POST', body }
 
 /* ---------- состояние ---------- */
 let links = [];
+let projects = [];
+let curId = null;
+let activeId = null;
 let isOwner = false;
 let me = '';
 
@@ -116,6 +119,8 @@ async function start() {
   $('tabs').querySelector('[data-tab=links]').click();
   $('meLogin').textContent = emailToLogin(me);
   $('staffBox').hidden = !isOwner;
+  try { localStorage.setItem('wl:nostat', '1'); } catch { /* ок */ }
+  await loadProjects();
   await Promise.all([loadLinks(), loadSettings()]);
   if (isOwner) loadStaff();
 }
@@ -124,15 +129,73 @@ async function start() {
 $('tabs').addEventListener('click', (e) => {
   const b = e.target.closest('button[data-tab]'); if (!b) return;
   for (const x of $('tabs').children) x.classList.toggle('on', x === b);
-  for (const t of ['links', 'page', 'account']) $('tab-' + t).hidden = t !== b.dataset.tab;
+  for (const t of ['links', 'stats', 'page', 'account']) $('tab-' + t).hidden = t !== b.dataset.tab;
+  if (b.dataset.tab === 'stats') loadStats().catch((e) => toast(e.message, true));
 });
 $('openSite').href = location.pathname.replace(/dep\/?(index\.html)?$/, '');
 
 /* ---------- ссылки: загрузка и список ---------- */
 async function loadLinks() {
-  links = await api('/rest/v1/links?select=*&order=position.asc');
+  if (!curId) { links = []; renderCards(); return; }
+  links = await api(`/rest/v1/links?select=*&project_id=eq.${curId}&order=position.asc`);
   renderCards();
 }
+
+/* ---------- проекты ---------- */
+async function loadProjects() {
+  projects = await api('/rest/v1/projects?select=*&order=position.asc');
+  const [s] = await api('/rest/v1/settings?select=active_project&id=eq.1');
+  activeId = s?.active_project || null;
+  if (!projects.some((p) => p.id === curId)) curId = activeId && projects.some((p) => p.id === activeId) ? activeId : projects[0]?.id || null;
+  renderProjects();
+}
+function renderProjects() {
+  const box = $('projChips'); box.textContent = '';
+  for (const p of projects) {
+    box.append(el('button', { class: 'chip' + (p.id === curId ? ' sel' : ''), type: 'button', onclick: async () => { curId = p.id; renderProjects(); await loadLinks(); } },
+      p.id === activeId ? el('span', { class: 'dot', text: '●' }) : null, p.name));
+  }
+  $('projAct').hidden = !curId || curId === activeId;
+  $('projRen').hidden = $('projDel').hidden = !curId;
+}
+$('projNew').addEventListener('click', async () => {
+  const name = (prompt('Название проекта') || '').trim(); if (!name) return;
+  try {
+    const pos = projects.length ? Math.max(...projects.map((p) => p.position)) + 1 : 1;
+    const [p] = await api('/rest/v1/projects', { method: 'POST', headers: { Prefer: 'return=representation' }, body: { name: name.slice(0, 80), position: pos } });
+    projects.push(p); curId = p.id;
+    if (!activeId) await setActive(p.id);
+    renderProjects(); await loadLinks(); toast('Проект создан');
+  } catch (e) { toast(e.message, true); }
+});
+async function setActive(id) {
+  await api('/rest/v1/settings?id=eq.1', { method: 'PATCH', body: { active_project: id, updated_at: new Date().toISOString() } });
+  activeId = id;
+}
+$('projAct').addEventListener('click', async () => {
+  const p = projects.find((x) => x.id === curId); if (!p) return;
+  if (!confirm(`Сделать «${p.name}» активным?\n\nИменно его материалы увидят посетители страницы.`)) return;
+  try { await setActive(p.id); renderProjects(); toast('Активный проект: ' + p.name); } catch (e) { toast(e.message, true); }
+});
+$('projRen').addEventListener('click', async () => {
+  const p = projects.find((x) => x.id === curId); if (!p) return;
+  const name = (prompt('Новое название', p.name) || '').trim(); if (!name || name === p.name) return;
+  try { await api(`/rest/v1/projects?id=eq.${p.id}`, { method: 'PATCH', body: { name: name.slice(0, 80) } }); p.name = name.slice(0, 80); renderProjects(); toast('Переименовано'); }
+  catch (e) { toast(e.message, true); }
+});
+$('projDel').addEventListener('click', async () => {
+  const p = projects.find((x) => x.id === curId); if (!p) return;
+  if (projects.length < 2) { toast('Нельзя удалить единственный проект', true); return; }
+  if (p.id === activeId) { toast('Сначала сделайте активным другой проект', true); return; }
+  if (!confirm(`Удалить проект «${p.name}» вместе с ${links.length} материалами и его статистикой?\n\nЭто нельзя отменить.`)) return;
+  try {
+    const paths = links.map((x) => x.image_path).filter(Boolean);
+    await api(`/rest/v1/projects?id=eq.${p.id}`, { method: 'DELETE' });
+    for (let i = 0; i < paths.length; i += 50)
+      api(`/storage/v1/object/${BUCKET}`, { method: 'DELETE', body: { prefixes: paths.slice(i, i + 50) } }).catch(() => {});
+    projects = projects.filter((x) => x !== p); curId = activeId; renderProjects(); await loadLinks(); toast('Проект удалён');
+  } catch (e) { toast(e.message, true); }
+});
 window.addEventListener('focus', () => { if (!$('app').hidden && !$('tab-links').hidden && !document.querySelector('.item.busy')) loadLinks().catch(() => {}); });
 
 function renderCards() {
@@ -229,12 +292,12 @@ async function remove(l) {
 
 async function removeAll() {
   const n = links.length; if (!n) return;
-  if (!confirm(`Удалить ВСЕ материалы (${n})?\n\nСтраница станет пустой. Это нельзя отменить.`)) return;
+  if (!confirm(`Удалить ВСЕ материалы (${n}) из выбранного проекта? Это нельзя отменить.`)) return;
   if (!confirm('Точно удалить всё? Подтвердите ещё раз.')) return;
   const btn = $('delAll'); btn.disabled = true;
   try {
     const paths = links.map((x) => x.image_path).filter(Boolean);
-    await api('/rest/v1/links?id=not.is.null', { method: 'DELETE' });
+    await api(`/rest/v1/links?project_id=eq.${curId}`, { method: 'DELETE' });
     links = []; renderCards(); toast('Все материалы удалены');
     for (let i = 0; i < paths.length; i += 50)
       api(`/storage/v1/object/${BUCKET}`, { method: 'DELETE', body: { prefixes: paths.slice(i, i + 50) } }).catch(() => {});
@@ -379,7 +442,7 @@ $('addBtn').addEventListener('click', async () => {
         }
         const rowsOut = await api('/rest/v1/links', {
           method: 'POST', headers: { Prefer: 'return=representation' },
-          body: { url: u, title: d.title, image_path, ...focus, position: minPos - urls.length + i, created_by: emailToLogin(me) },
+          body: { project_id: curId, url: u, title: d.title, image_path, ...focus, position: minPos - urls.length + i, created_by: emailToLogin(me) },
         });
         links.push(rowsOut[0]);
         r.ok(d.title + (image_path ? '' : ' — без обложки (добавьте фото вручную)'));
@@ -400,6 +463,7 @@ $('addBtn').addEventListener('click', async () => {
 /* ---------- настройки страницы ---------- */
 async function loadSettings() {
   const [s] = await api('/rest/v1/settings?select=*&id=eq.1');
+  $('sNewTab').checked = s.new_tab !== false;
   $('sTitle').value = s.title.split('|').map((x) => x.trim()).join('\n');
   $('sSite').value = s.site; $('sSiteUrl').value = s.site_url;
 }
@@ -411,6 +475,42 @@ $('pageForm').addEventListener('submit', async (e) => {
     $('pageMsg').textContent = 'Сохранено ✓'; toast('Шапка обновлена');
   } catch (err) { $('pageMsg').textContent = ''; toast(err.message, true); }
 });
+
+$('sNewTab').addEventListener('change', async (e) => {
+  try { await api('/rest/v1/settings?id=eq.1', { method: 'PATCH', body: { new_tab: e.target.checked, updated_at: new Date().toISOString() } }); toast(e.target.checked ? 'Откроется в новой вкладке' : 'Откроется в той же вкладке'); }
+  catch (err) { e.target.checked = !e.target.checked; toast(err.message, true); }
+});
+
+/* ---------- статистика ---------- */
+async function loadStats() {
+  const sel = $('stProj'), keep = sel.value;
+  sel.textContent = '';
+  sel.append(el('option', { value: '', text: 'Все проекты' }));
+  for (const p of projects) sel.append(el('option', { value: p.id, text: p.name + (p.id === activeId ? ' ●' : '') }));
+  sel.value = keep || curId || '';
+  await renderStats();
+}
+async function renderStats() {
+  const d = await api('/rest/v1/rpc/stats', { method: 'POST', body: { p_project: $('stProj').value || null, p_days: +$('stDays').value } });
+  const t = d.totals;
+  $('stViews').textContent = t.views; $('stVis').textContent = t.visitors; $('stClicks').textContent = t.clicks;
+  $('stCtr').textContent = t.views ? Math.round((t.clicks / t.views) * 100) + '%' : '—';
+  const ch = $('stChart'); ch.textContent = '';
+  const max = Math.max(1, ...d.daily.map((x) => x.views));
+  if (!d.daily.length) ch.append(el('span', { class: 'hint', text: 'Пока нет данных' }));
+  for (const x of d.daily) {
+    const col = el('div', { class: 'col', title: `${x.d}: просмотров ${x.views}, кликов ${x.clicks}` });
+    const v = el('div', { class: 'v' }), k = el('div', { class: 'k' });
+    v.style.height = Math.round(((x.views - x.clicks > 0 ? x.views - x.clicks : 0) / max) * 100) + '%';
+    k.style.height = Math.round((Math.min(x.clicks, x.views) / max) * 100) + '%';
+    col.append(v, k); ch.append(col);
+  }
+  const fill = (box, rows, a, b) => { box.textContent = ''; if (!rows.length) box.append(el('span', { class: 'hint', text: 'Пока пусто' })); for (const r of rows) box.append(el('div', { class: 'r' }, el('span', { text: a(r) }), el('b', { text: b(r) }))); };
+  fill($('stLinks'), d.links, (r) => r.title, (r) => r.clicks);
+  fill($('stProjects'), d.projects, (r) => r.name + (r.id === activeId ? ' ●' : ''), (r) => `${r.views} / ${r.clicks}`);
+}
+$('stProj').addEventListener('change', () => renderStats().catch((e) => toast(e.message, true)));
+$('stDays').addEventListener('change', () => renderStats().catch((e) => toast(e.message, true)));
 
 /* ---------- мой пароль ---------- */
 $('pwForm').addEventListener('submit', async (e) => {

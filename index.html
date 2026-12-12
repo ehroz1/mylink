@@ -89,7 +89,7 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
 <script>
 (() => {
   const { SUPABASE_URL: URL_, SUPABASE_KEY: KEY, BUCKET } = window.WL;
-  const CACHE = 'wl:data:v1';
+  const CACHE = 'wl:data:v2';
   const $ = (id) => document.getElementById(id);
 
   // Типографика: короткие слова не повисают в конце строки
@@ -115,7 +115,9 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
     if (!links.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Скоро здесь появятся материалы'; list.append(p); return; }
     links.forEach((l, i) => {
       const a = document.createElement('a');
-      a.className = 'card'; a.href = l.url; a.target = '_blank'; a.rel = 'noopener';
+      a.className = 'card'; a.href = l.url; a.rel = 'noopener';
+      if (s.new_tab !== false) a.target = '_blank';
+      if (l.id) a.addEventListener('click', () => stat('click', l.id));
       a.style.setProperty('--i', Math.min(i, 8));
       const pic = document.createElement('span'); pic.className = 'card__pic';
       const src = imgUrl(l);
@@ -132,14 +134,21 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
   }
 
   async function live() {
-    const h = { apikey: KEY };
-    const [lr, sr] = await Promise.all([
-      fetch(`${URL_}/rest/v1/links?select=url,title,image_path,focus_x,focus_y&order=position.asc`, { headers: h }),
-      fetch(`${URL_}/rest/v1/settings?select=title,site,site_url&id=eq.1`, { headers: h }),
-    ]);
-    if (!lr.ok || !sr.ok) throw new Error('api');
-    return { links: await lr.json(), settings: (await sr.json())[0] || {} };
+    const r = await fetch(`${URL_}/rest/v1/rpc/page_data`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: '{}' });
+    if (!r.ok) throw new Error('api');
+    const d = await r.json();
+    return { links: d.links || [], settings: d.settings || {} };
   }
+
+  // статистика: анонимный id посетителя, просмотр и клики
+  let vid = '';
+  try { vid = localStorage.getItem('wl:vid') || ''; if (!vid) { vid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36); localStorage.setItem('wl:vid', vid); } } catch (e) {}
+  const stat = (type, link) => {
+    try { if (localStorage.getItem('wl:nostat')) return; } catch (e) {}
+    fetch(`${URL_}/rest/v1/rpc/track`, { method: 'POST', keepalive: true, headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_type: type, p_link: link || null, p_vid: vid }) }).catch(() => {});
+  };
+  let viewed = false;
 
   const key = JSON.stringify;
   let shown = '';
@@ -149,7 +158,7 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
   try { cached = JSON.parse(localStorage.getItem(CACHE)); } catch (e) {}
   if (cached) show(cached);
 
-  live().then((d) => { show(d); try { localStorage.setItem(CACHE, key(d)); } catch (e) {} })
+  live().then((d) => { show(d); if (!viewed) { viewed = true; stat('view'); } try { localStorage.setItem(CACHE, key(d)); } catch (e) {} })
     .catch(async () => {
       if (cached) return;
       try { show(await (await fetch('data/links.json', { cache: 'no-cache' })).json()); }

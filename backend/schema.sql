@@ -114,3 +114,106 @@ language sql security definer set search_path = '' as $$
 $$;
 revoke all on function public.set_staff_password(text,text), public.verify_staff_password(text,text) from public, anon, authenticated;
 grant execute on function public.set_staff_password(text,text), public.verify_staff_password(text,text) to service_role;
+-- ===== Проекты, активный проект, статистика =====
+create table if not exists public.projects (
+  id uuid primary key default gen_random_uuid(),
+  name text not null check (char_length(name) between 1 and 80),
+  position double precision not null default 0,
+  created_at timestamptz not null default now()
+);
+alter table public.projects enable row level security;
+create policy "projects: staff read" on public.projects for select to authenticated using ((select public.is_staff()));
+create policy "projects: staff insert" on public.projects for insert to authenticated with check ((select public.is_staff()));
+create policy "projects: staff update" on public.projects for update to authenticated using ((select public.is_staff())) with check ((select public.is_staff()));
+create policy "projects: staff delete" on public.projects for delete to authenticated using ((select public.is_staff()));
+grant all on public.projects to service_role;
+
+insert into public.projects (name, position) select 'Основной', 1 where not exists (select 1 from public.projects);
+
+alter table public.links add column if not exists project_id uuid references public.projects(id) on delete cascade;
+update public.links set project_id = (select id from public.projects order by position limit 1) where project_id is null;
+alter table public.links alter column project_id set not null;
+alter table public.links drop constraint if exists links_url_key;
+alter table public.links add constraint links_project_url_key unique (project_id, url);
+create index if not exists links_project_idx on public.links (project_id, position);
+
+alter table public.settings add column if not exists active_project uuid references public.projects(id) on delete set null;
+alter table public.settings add column if not exists new_tab boolean not null default true;
+update public.settings set active_project = (select id from public.projects order by position limit 1) where id = 1 and active_project is null;
+
+create table if not exists public.events (
+  id bigint generated always as identity primary key,
+  at timestamptz not null default now(),
+  type text not null check (type in ('view','click')),
+  project_id uuid not null references public.projects(id) on delete cascade,
+  link_id uuid references public.links(id) on delete cascade,
+  vid text check (char_length(vid) <= 40)
+);
+create index if not exists events_project_at_idx on public.events (project_id, at);
+create index if not exists events_link_idx on public.events (link_id);
+alter table public.events enable row level security;
+create policy "events: staff read" on public.events for select to authenticated using ((select public.is_staff()));
+grant all on public.events to service_role;
+
+-- публичные данные страницы: только активный проект
+create or replace function public.page_data() returns jsonb
+language sql stable security definer set search_path = '' as $$
+  select jsonb_build_object(
+    'settings', (select jsonb_build_object('title', s.title, 'site', s.site, 'site_url', s.site_url, 'new_tab', s.new_tab) from public.settings s where s.id = 1),
+    'links', coalesce((select jsonb_agg(jsonb_build_object('id', l.id, 'url', l.url, 'title', l.title, 'image_path', l.image_path, 'focus_x', l.focus_x, 'focus_y', l.focus_y) order by l.position)
+                       from public.links l where l.project_id = (select active_project from public.settings where id = 1)), '[]'::jsonb));
+$$;
+revoke all on function public.page_data() from public;
+grant execute on function public.page_data() to anon, authenticated;
+
+-- учёт просмотров и кликов (анонимно)
+create or replace function public.track(p_type text, p_link uuid default null, p_vid text default null) returns void
+language plpgsql security definer set search_path = '' as $$
+declare pid uuid; act uuid;
+begin
+  select active_project into act from public.settings where id = 1;
+  if act is null then return; end if;
+  if p_type = 'view' then
+    insert into public.events (type, project_id, vid) values ('view', act, left(p_vid, 40));
+  elsif p_type = 'click' and p_link is not null then
+    select project_id into pid from public.links where id = p_link;
+    if pid = act then insert into public.events (type, project_id, link_id, vid) values ('click', act, p_link, left(p_vid, 40)); end if;
+  end if;
+end $$;
+revoke all on function public.track(text, uuid, text) from public;
+grant execute on function public.track(text, uuid, text) to anon, authenticated;
+
+-- статистика для админки (только сотрудники)
+create or replace function public.stats(p_project uuid, p_days int default 30) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+declare since timestamptz := now() - make_interval(days => greatest(1, least(p_days, 365)));
+        tz text := 'Asia/Almaty'; res jsonb;
+begin
+  if not public.is_staff() then raise exception 'forbidden'; end if;
+  select jsonb_build_object(
+    'totals', (select jsonb_build_object(
+        'views', count(*) filter (where type='view'),
+        'visitors', count(distinct vid) filter (where type='view'),
+        'clicks', count(*) filter (where type='click'))
+      from public.events e where e.at >= since and (p_project is null or e.project_id = p_project)),
+    'daily', coalesce((select jsonb_agg(x order by x->>'d') from (
+        select jsonb_build_object('d', to_char(e.at at time zone tz, 'YYYY-MM-DD'),
+          'views', count(*) filter (where type='view'), 'clicks', count(*) filter (where type='click')) x
+        from public.events e where e.at >= since and (p_project is null or e.project_id = p_project)
+        group by to_char(e.at at time zone tz, 'YYYY-MM-DD')) t), '[]'::jsonb),
+    'links', coalesce((select jsonb_agg(jsonb_build_object('id', l.id, 'title', l.title, 'project_id', l.project_id,
+          'clicks', (select count(*) from public.events e where e.link_id = l.id and e.at >= since)) order by
+          (select count(*) from public.events e where e.link_id = l.id and e.at >= since) desc, l.position)
+        from public.links l where p_project is null or l.project_id = p_project), '[]'::jsonb),
+    'projects', coalesce((select jsonb_agg(jsonb_build_object('id', p.id, 'name', p.name,
+          'views', (select count(*) from public.events e where e.project_id = p.id and e.type='view' and e.at >= since),
+          'clicks', (select count(*) from public.events e where e.project_id = p.id and e.type='click' and e.at >= since)) order by p.position)
+        from public.projects p), '[]'::jsonb)
+  ) into res;
+  return res;
+end $$;
+revoke all on function public.stats(uuid, int) from public, anon;
+grant execute on function public.stats(uuid, int) to authenticated;
+
+grant select, insert, update, delete on public.projects to authenticated;
+grant select on public.events to authenticated;

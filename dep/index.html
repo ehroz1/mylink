@@ -39,6 +39,7 @@
     </div>
     <nav class="tabs" id="tabs">
       <button data-tab="links" class="on">Ссылки</button>
+      <button data-tab="stats">Статистика</button>
       <button data-tab="page">Страница</button>
       <button data-tab="account">Доступ</button>
     </nav>
@@ -47,6 +48,18 @@
   <main class="wrap">
     <!-- Ссылки -->
     <section id="tab-links">
+      <div class="panel proj">
+        <div class="lbl">Проекты</div>
+        <div class="chips" id="projChips"></div>
+        <div class="row">
+          <button class="btn ghost sm" id="projNew">+ Новый проект</button>
+          <button class="btn primary sm" id="projAct">Сделать активным</button>
+          <button class="btn ghost sm" id="projRen">Переименовать</button>
+          <button class="btn ghost sm danger" id="projDel">Удалить проект</button>
+        </div>
+        <p class="hint">На публичной странице показывается только активный проект (●). Остальные можно готовить заранее.</p>
+      </div>
+
       <div class="panel add">
         <label class="lbl" for="urls">Добавить статьи</label>
         <textarea id="urls" rows="4" placeholder="Вставьте ссылки на статьи — по одной на строку или списком. Заголовок и обложка подтянутся сами." spellcheck="false"></textarea>
@@ -62,8 +75,32 @@
       <p class="muted center" id="emptyHint" hidden>Пока пусто — добавьте первую ссылку выше.</p>
     </section>
 
+    <!-- Статистика -->
+    <section id="tab-stats" hidden>
+      <div class="panel">
+        <div class="row">
+          <select id="stProj"></select>
+          <select id="stDays"><option value="7">7 дней</option><option value="30" selected>30 дней</option><option value="90">90 дней</option></select>
+        </div>
+        <div class="tiles">
+          <div class="tile"><b id="stViews">0</b><span>просмотров</span></div>
+          <div class="tile"><b id="stVis">0</b><span>посетителей</span></div>
+          <div class="tile"><b id="stClicks">0</b><span>кликов</span></div>
+          <div class="tile"><b id="stCtr">0%</b><span>клики / просмотры</span></div>
+        </div>
+        <div class="chart" id="stChart"></div>
+        <p class="hint">Ваши собственные заходы не считаются, пока вы вошли в админку на этом устройстве.</p>
+      </div>
+      <div class="panel"><h2>Материалы по кликам</h2><div id="stLinks" class="rank"></div></div>
+      <div class="panel"><h2>Проекты <span class="count">· просмотры / клики</span></h2><div id="stProjects" class="rank"></div></div>
+    </section>
+
     <!-- Страница -->
     <section id="tab-page" hidden>
+      <div class="panel form">
+        <h2>Ссылки</h2>
+        <label class="chk"><input type="checkbox" id="sNewTab"> Открывать материалы в новой вкладке <small>Действует для всех проектов сразу.</small></label>
+      </div>
       <form class="panel form" id="pageForm">
         <h2>Шапка страницы</h2>
         <label>Заголовок

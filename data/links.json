@@ -2,137 +2,151 @@
  "settings": {
   "site": "weproject.media",
   "title": "Что нового|почитать на сайте",
+  "card_bg": "#ffffff",
   "new_tab": true,
-  "site_url": "https://weproject.media"
+  "page_bg": "#ededed",
+  "pill_bg": "#3d7bfa",
+  "pill_fg": "#ffffff",
+  "bg_image": null,
+  "site_url": "https://weproject.media",
+  "text_color": "#0b0b0c"
  },
  "links": [
   {
-   "id": "51e3cb13-9b02-4cd6-80de-7a778d09a6d4",
+   "id": "58764033-9137-49d5-9273-772e0ca5bd7f",
    "url": "https://weproject.media/articles/detail/ot-khorvatii-do-kazakhstana-generalnyy-menedzher-sheraton-astana-o-lyubvi-k-astane-i-razvitii-gostin/",
    "title": "От Хорватии до Казахстана: генеральный менеджер Sheraton Astana о любви к Астане и развитии гостиничного бизнеса",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/f5cb4238-b311-4b39-a91f-ea6fc00a776a.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/031dacd1-1c5a-4657-a8e7-ac28e4e80e09.webp"
   },
   {
-   "id": "71151266-e7ba-4a17-b231-77f5d85a57cd",
+   "id": "d9ecbbb0-5c2c-46fd-a375-442d2f6132ee",
    "url": "https://weproject.media/articles/detail/svetlana-sabikhan-o-karere-v-gr-razvitii-sensata-group-i-printsipakh-raboty-s-komandoy/",
    "title": "Светлана Сабихан о карьере в GR, развитии Sensata Group и принципах работы с командой",
    "focus_x": 50,
-   "focus_y": 44,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/7a1f0de5-941c-4a5d-ae86-99bfa56c5e6a.webp"
+   "focus_y": 44.8,
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/52e48b79-5c44-49d4-bbce-725576196d43.webp"
   },
   {
-   "id": "3dbd9983-b25b-434a-a54b-5f1920524125",
+   "id": "c2a2e59b-0e5b-495f-9f32-330de2d337b7",
    "url": "https://weproject.media/articles/detail/chto-pomozhet-ostavatsya-vostrebovannym-spetsialistom-zhibek-abdikerim-o-glavnoy-investitsii-2027-go/",
    "title": "Что поможет оставаться востребованным специалистом: Жибек Абдикерим о главной инвестиции 2027 года",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/81c409b9-6417-41fe-b1fd-19a557b921a8.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/a10e078a-83d9-441b-89e8-d76d6e84c2ae.webp"
   },
   {
-   "id": "5f5cc497-a807-4843-bdea-5c5647579668",
+   "id": "d0f03a91-8626-4ca7-a33a-ef0197db1f30",
    "url": "https://weproject.media/articles/detail/kak-sostavit-vakansiyu-chtoby-poluchat-relevantnye-otkliki-9-rekomendatsiy-hr-spetsialistov/",
    "title": "Как составить вакансию, чтобы получать релевантные отклики: 9 рекомендаций HR-специалистов",
    "focus_x": 50,
-   "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/2861c08d-8406-4a45-973e-2b4fddc24656.webp"
+   "focus_y": 0,
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/af961059-7700-466d-91a1-9115f9031b58.webp"
   },
   {
-   "id": "92f59906-b553-4a8e-8330-318f79e1c3ee",
+   "id": "cb2e6e7f-c7e6-40ba-9d13-526cdd9edfde",
    "url": "https://weproject.media/articles/detail/kurator-muzeya-miffi-yolanda-van-den-berg-o-tom-kak-sozdat-muzey-kuda-deti-khotyat-vernutsya/",
    "title": "Куратор музея Миффи Йоланда ван ден Берг о том, как создать музей, куда дети хотят вернуться",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/1e561490-77b9-4718-88b0-352b4aec92be.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/48bab679-701a-4d05-ab26-6dc3204e0569.webp"
   },
   {
-   "id": "cd289cff-eb8f-45dd-ad17-27549737ed4e",
+   "id": "dd2d7f87-ef38-4931-a5d7-d1e6287afc60",
    "url": "https://weproject.media/articles/detail/kak-menyaetsya-reklamnyy-rynok-tsentralnoy-azii-intervyu-s-prezidentom-tsara-viktorom-eliseevym/",
    "title": "Как меняется рекламный рынок Центральной Азии: интервью с президентом ЦАРА Виктором Елисеевым",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/c5a8ec02-d026-45fd-b601-537de111c3b0.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/d9f3a1fb-50f7-46a8-8817-bd5af8d21c9d.webp"
   },
   {
-   "id": "3c051c6d-ccf3-42f4-9618-58a499142c14",
+   "id": "c9834ae4-b036-4ec9-954e-7291c5f72c7a",
    "url": "https://weproject.media/articles/detail/talgat-dosanov-o-tom-kak-kazakhstanu-iz-postavshchika-syrya-stat-postavshchikom-tekhnologiy-i-pochem/",
    "title": "Талгат Досанов о том, как Казахстану из поставщика сырья стать поставщиком технологий и почему доверие — главная валюта",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/af0638a3-4d95-4c69-89b3-ad3d99e5883f.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/d805802a-6a3b-47ff-a8a9-6d9c66108903.webp"
   },
   {
-   "id": "779a4da2-aed3-4b45-8b20-69a66b778e5b",
+   "id": "f6e1bd7d-3300-4452-a350-ac2cc6a2d3d6",
    "url": "https://weproject.media/articles/detail/9-besplatnykh-mba-kursov-i-biznes-programm-ot-vedushchikh-universitetov/",
    "title": "9 бесплатных MBA-курсов и бизнес-программ от ведущих университетов",
    "focus_x": 50,
-   "focus_y": 49.8,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/c68f8454-2cd9-4b4d-aa04-74a590444ed1.webp"
+   "focus_y": 55.9,
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/fd1b2a07-dea2-4a15-b75b-b27e90f4c0b2.webp"
   },
   {
-   "id": "786626c5-1faa-4353-b59b-3ef036251fd3",
+   "id": "329d867e-63e2-461d-9bee-27bbc7d717bd",
    "url": "https://weproject.media/articles/detail/10-kyrgyzstanok-kotorymi-my-gordilis-v-2026-godu/",
    "title": "9 кыргызстанок, которыми мы гордились в 2026 году",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/d6c1b176-32fb-4244-8448-1c0e7ac72c81.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/3aadff41-f525-4bba-91e4-108809a554cf.webp"
   },
   {
-   "id": "63d05d61-c3c7-40ec-ade4-a697268ae181",
+   "id": "88c98217-d3f8-46ac-b585-6edcfbfecf35",
    "url": "https://weproject.media/articles/detail/dushanbe-delayut-oni-20-predprinimateley-chi-proekty-my-zapomnili-v-2026-godu/",
    "title": "Бизнес с местным акцентом: 20 предпринимателей Душанбе, за проектами которых мы следили в 2026 году",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/c6cfeaea-82c6-4b4f-ba14-3fa62076663c.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/6f1034dd-6540-4fff-b30c-7300cebb6fc0.webp"
   },
   {
-   "id": "a4e47efc-e603-410c-8d6b-cd30bb806b67",
+   "id": "31f80a02-4c83-4c6b-aa81-546c87f634c5",
    "url": "https://weproject.media/articles/detail/10-nauchnykh-startapov-iz-tsentralnoy-azii/",
    "title": "10 научных стартапов из Центральной Азии",
    "focus_x": 50,
-   "focus_y": 74.7,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/4d3f910f-7116-41b1-9c85-79be31c56ee5.webp"
+   "focus_y": 74,
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/e184a27d-0ec7-43a7-85df-32d94061d4db.webp"
   },
   {
-   "id": "d2a6bb5e-324a-4b28-ac48-65d08e1d355a",
+   "id": "44c41240-31f4-4ebd-81f2-01f9a79c09b8",
    "url": "https://weproject.media/articles/detail/sportsmeny-goda-s-neveroyatnoy-kharizmoy-8-muzhchin-iz-tsentralnoy-azii-v-kotorykh-nevozmozhno-ne-vl/",
    "title": "Спортсмены года с невероятной харизмой: 8 мужчин из Центральной Азии, в которых невозможно не влюбиться",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/73c11b7b-daeb-448b-bde1-0e9354ee6af4.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/254a0fca-086f-4177-b275-54aa312be716.webp"
   },
   {
-   "id": "b71f6c04-58b5-4c9d-9765-3b2666aff64b",
+   "id": "6b103ba3-cb77-4a0c-8f98-424ddc00265f",
    "url": "https://weproject.media/articles/detail/dobrye-dela-2026-goda-zhiteli-tashkenta-o-kotorykh-stoit-znat/",
    "title": "Добрые дела 2026 года: жители Ташкента, о которых стоит знать",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/22762ed9-78e7-4401-92c9-27eee366059e.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/a0d4a04f-015a-4aa0-9e8d-3e57b5513c8c.webp"
   },
   {
-   "id": "83a15830-a2a8-4dd3-981f-26ce56a3aff2",
+   "id": "cc0e8abf-7afe-4b72-9e71-49d1f95e1cba",
    "url": "https://weproject.media/articles/detail/9-filmov-i-multfilmov-o-zhenskoy-druzhbe-kotorye-sogreyut-luchshe-pleda-i-kakao/",
    "title": "9 фильмов и мультфильмов о женской дружбе, которые согреют лучше пледа и какао",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/fa9171b5-5975-4c11-a9c8-8c31d9e15212.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/6e8dc671-894e-4a0e-af3e-7a3965b22c0d.webp"
   },
   {
-   "id": "ffc52950-c2d1-4629-b55d-9a57ef605eff",
+   "id": "be34d202-43a6-4ada-94c0-e84a718d3dd1",
    "url": "https://weproject.media/articles/detail/ot-aytmatova-do-dyuny-13-kinopremer-dekabrya-v-kazakhstane/",
    "title": "От «Айтматова» до «Дюны»: 13 кинопремьер декабря в Казахстане",
-   "focus_x": 45.4,
+   "focus_x": 0,
    "focus_y": 50,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/a28443ef-1e53-47c0-815a-b8aec83cfe7c.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/41c6dcdd-5105-4faa-8f6f-9138f6ebc515.webp"
   },
   {
-   "id": "2bcaba91-72fa-4aa1-bf71-5480f2d41232",
+   "id": "26bad9a6-7979-4b39-8cee-5a7598f69d74",
    "url": "https://weproject.media/articles/detail/ne-tolko-odin-doma-13-nebanalnykh-filmov-i-multfilmov-o-rozhdestve/",
    "title": "Не только «Один дома»: 13 небанальных фильмов и мультфильмов о Рождестве",
    "focus_x": 50,
    "focus_y": 40,
-   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/b3eb777f-bee2-43fc-abe8-d8a49c058c4d.webp"
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/b198b059-f8d0-4c21-bf4f-8d5ba497e45b.webp"
+  },
+  {
+   "id": "ffe05115-ea5c-4630-bc58-a10a2ffe2753",
+   "url": "https://bi-quiz.weproject.media/",
+   "title": "ЖИЗНЬ КАК В КИНО",
+   "focus_x": 50,
+   "focus_y": 40,
+   "image": "https://azemnjewvgsepozbgcav.supabase.co/storage/v1/object/public/covers/099a26a6-96c2-47be-98c6-077de7104831.webp"
   }
  ]
 }

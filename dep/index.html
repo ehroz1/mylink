@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://azemnjewvgsepozbgcav.supabase.co; font-src 'self'; connect-src https://azemnjewvgsepozbgcav.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://azemnjewvgsepozbgcav.supabase.co; font-src 'self'; connect-src https://azemnjewvgsepozbgcav.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ededed">
 <title>we-link · админка</title>
@@ -175,10 +175,19 @@
     <h3 id="ctaHead">CTA-блок</h3>
     <div class="styles" id="ctaStyles"></div>
     <div class="ctaprev" id="ctaPrev"></div>
+    <div class="row" id="ctaImgRow"><button class="btn ghost sm" type="button" id="ctaPick">Выбрать картинку</button><span class="hint" id="ctaImgName"></span><input type="file" id="ctaFile" accept="image/*" hidden></div>
     <label>Заголовок<input id="ctaTitle" maxlength="120" placeholder="Например: Подпишитесь на рассылку"></label>
     <label>Текст <small>необязательно</small><textarea id="ctaText" rows="2" maxlength="300" placeholder="Пара слов о том, что получит читатель"></textarea></label>
     <label>Текст кнопки <small>необязательно</small><input id="ctaBtn" maxlength="40" placeholder="Подробнее"></label>
     <label>Ссылка<input id="ctaUrl" type="url" inputmode="url" placeholder="https://"></label>
+    <div class="lbl">Цвета</div>
+    <div class="colors">
+      <label>Фон<input type="color" id="ctaBg"></label>
+      <label>Текст<input type="color" id="ctaFg"></label>
+      <label>Кнопка<input type="color" id="ctaBtnBg"></label>
+      <label>Текст кнопки<input type="color" id="ctaBtnFg"></label>
+    </div>
+    <div class="row"><div class="presets" id="ctaPresets"></div><button class="btn ghost sm" type="button" id="ctaReset">Сбросить</button></div>
     <p class="err" id="ctaErr" role="alert"></p>
     <div class="row end">
       <button class="btn ghost" id="ctaCancel">Отмена</button>

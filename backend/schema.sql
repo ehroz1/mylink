@@ -230,3 +230,14 @@ create unique index if not exists links_project_url_uq on public.links (project_
 -- стили CTA ограничены: blue, dark, minimal
 alter table public.links drop constraint if exists links_cta_style_check;
 alter table public.links add constraint links_cta_style_check check (cta_style in ('blue','dark','minimal'));
+
+-- ===== CTA: два оформления (text, image) и любые цвета =====
+alter table public.links drop constraint if exists links_cta_style_check;
+update public.links set cta_style = 'text';
+alter table public.links alter column cta_style set default 'text';
+alter table public.links add constraint links_cta_style_check check (cta_style in ('text','image'));
+alter table public.links add column if not exists cta_bg text check (cta_bg ~ '^#[0-9a-fA-F]{6}$');
+alter table public.links add column if not exists cta_fg text check (cta_fg ~ '^#[0-9a-fA-F]{6}$');
+alter table public.links add column if not exists cta_btn text check (cta_btn ~ '^#[0-9a-fA-F]{6}$');
+alter table public.links add column if not exists cta_btn_fg text check (cta_btn_fg ~ '^#[0-9a-fA-F]{6}$');
+-- page_data() отдаёт и cta_bg/cta_fg/cta_btn/cta_btn_fg (актуальная версия — в базе)

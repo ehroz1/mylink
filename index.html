@@ -117,17 +117,23 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
     if (!links.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Скоро здесь появятся материалы'; list.append(p); return; }
     const mkCta = (l, i) => {
       const a = document.createElement('a');
-      const st = ['blue', 'dark', 'minimal'].includes(l.cta_style) ? l.cta_style : 'blue';
+      const st = l.cta_style === 'image' && l.image_path ? 'image' : 'text';
       a.className = 'cta cta--' + st; a.href = l.url; a.rel = 'noopener';
       if (s.new_tab !== false) a.target = '_blank';
       a.style.setProperty('--i', Math.min(i, 8));
+      for (const [k, v] of [['--bg', l.cta_bg], ['--fg', l.cta_fg], ['--btn', l.cta_btn], ['--btnfg', l.cta_btn_fg]]) if (/^#[0-9a-f]{6}$/i.test(v || '')) a.style.setProperty(k, v);
       if (l.id) a.addEventListener('click', () => stat('click', l.id));
-      const sp = (c, t) => { const e = document.createElement('span'); e.className = c; e.textContent = t; return e; };
-      a.append(sp('cta__t', typo(l.title)));
-      if (l.cta_text) a.append(sp('cta__d', l.cta_text));
-      const b = sp('cta__b', st === 'minimal' && !l.cta_button ? '→' : (l.cta_button || 'Подробнее'));
-      if (st === 'minimal' && l.cta_button) b.classList.add('txt');
-      a.append(b);
+      const sp = (c, t) => { const e = document.createElement('span'); e.className = c; if (t != null) e.textContent = t; return e; };
+      const top = sp('cta__top'), txt = sp('cta__txt');
+      if (st === 'image') {
+        const box = sp('cta__img'), im = document.createElement('img');
+        im.src = imgUrl(l); im.alt = ''; im.decoding = 'async'; im.loading = 'lazy';
+        im.style.objectPosition = `${l.focus_x ?? 50}% ${l.focus_y ?? 35}%`;
+        box.append(im); top.append(box);
+      }
+      txt.append(sp('cta__t', typo(l.title)));
+      if (l.cta_text) txt.append(sp('cta__d', l.cta_text));
+      top.append(txt); a.append(top, sp('cta__b', l.cta_button || 'Подробнее'));
       return a;
     };
     links.forEach((l, i) => {

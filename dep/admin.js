@@ -246,47 +246,82 @@ function cardEl(l, i) {
   return item;
 }
 /* ---------- CTA-блоки ---------- */
-const CTA_STYLES = [['blue', 'Синий'], ['dark', 'Тёмный'], ['minimal', 'Минимал']];
-function ctaPreview(d) {
-  const st = CTA_STYLES.some(([k]) => k === d.cta_style) ? d.cta_style : 'blue';
+const CTA_STYLES = [['text', 'Текст'], ['image', 'С картинкой']];
+const CTA_DEF = { bg: '#f2f2f2', fg: '#000000', btn: '#000000', btnfg: '#ffffff' };
+const CTA_PRESETS = [
+  ['#f2f2f2', '#000000', '#000000', '#ffffff'], ['#ffffff', '#0b0b0c', '#3d7bfa', '#ffffff'], ['#0b0b0c', '#ffffff', '#3d7bfa', '#ffffff'],
+  ['#3d7bfa', '#ffffff', '#ffffff', '#2f67da'], ['#f4e6c3', '#2b2112', '#2b2112', '#ffffff'], ['#e9f7ee', '#0f3d22', '#1f9d55', '#ffffff'],
+];
+const isHex = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
+// общий вид блока для списка и предпросмотра: d — поля блока, src — адрес картинки (или '')
+function ctaPreview(d, src) {
+  const st = d.cta_style === 'image' ? 'image' : 'text';
   const a = el('div', { class: 'cta cta--' + st });
-  a.append(el('span', { class: 'cta__t', text: d.title || 'Заголовок блока' }));
-  if (d.cta_text) a.append(el('span', { class: 'cta__d', text: d.cta_text }));
-  const b = el('span', { class: 'cta__b', text: st === 'minimal' && !d.cta_button ? '→' : d.cta_button || 'Подробнее' });
-  if (st === 'minimal' && d.cta_button) b.classList.add('txt');
-  a.append(b); return a;
+  for (const [k, v] of [['--bg', d.cta_bg], ['--fg', d.cta_fg], ['--btn', d.cta_btn], ['--btnfg', d.cta_btn_fg]]) if (isHex(v)) a.style.setProperty(k, v);
+  const top = el('span', { class: 'cta__top' }), txt = el('span', { class: 'cta__txt' });
+  if (st === 'image') {
+    const box = el('span', { class: 'cta__img' });
+    if (src) { const im = el('img', { src, alt: '' }); im.style.objectPosition = `${d.focus_x ?? 50}% ${d.focus_y ?? 35}%`; box.append(im); }
+    top.append(box);
+  }
+  txt.append(el('span', { class: 'cta__t', text: d.title || 'Заголовок блока' }));
+  if (d.cta_text) txt.append(el('span', { class: 'cta__d', text: d.cta_text }));
+  top.append(txt); a.append(top, el('span', { class: 'cta__b', text: d.cta_button || 'Подробнее' }));
+  return a;
 }
 function ctaItemEl(l, i) {
   const mk = (txt, title, fnc, dis, cls = '') => el('button', { class: 'ico ' + cls, title, 'aria-label': title, text: txt, disabled: dis ? '' : false, onclick: fnc });
   const host = (() => { try { return new URL(l.url).hostname.replace(/^www\./, ''); } catch { return l.url; } })();
   return el('article', { class: 'item cta-item', 'data-id': l.id },
-    el('div', { class: 'ctabox' }, ctaPreview(l)),
+    el('div', { class: 'ctabox' }, ctaPreview(l, l.image_path ? imgUrl(l.image_path) : '')),
     el('div', { class: 'body' },
       el('div', { class: 'tag', text: `CTA-блок · №${i + 1}` }),
       el('div', { class: 'src' }, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: host + ' ↗' })),
       el('div', { class: 'acts' },
         mk('↑', 'Выше', () => move(l, -1), i === 0), mk('↓', 'Ниже', () => move(l, 1), i === links.length - 1),
-        mk('⤒', 'В начало', () => move(l, 'top'), i === 0),
-    mk('⤓', 'В самый низ', () => move(l, 'bottom'), i === links.length - 1),
+        mk('⤒', 'В начало', () => move(l, 'top'), i === 0), mk('⤓', 'В самый низ', () => move(l, 'bottom'), i === links.length - 1),
         mk('Изменить', 'Изменить блок', () => openCta(l)), mk('Удалить', 'Удалить', () => remove(l), false, 'del'))));
 }
-let ctaEdit = null, ctaStyle = 'blue';
-const ctaDraft = () => ({ title: $('ctaTitle').value.trim(), cta_text: $('ctaText').value.trim(), cta_button: $('ctaBtn').value.trim(), cta_style: ctaStyle });
+let ctaEdit = null, ctaStyle = 'text', ctaFile = null, ctaFileUrl = '';
+const CTA_COLORS = [['ctaBg', 'cta_bg', 'bg'], ['ctaFg', 'cta_fg', 'fg'], ['ctaBtnBg', 'cta_btn', 'btn'], ['ctaBtnFg', 'cta_btn_fg', 'btnfg']];
+const ctaDraft = () => ({
+  title: $('ctaTitle').value.trim(), cta_text: $('ctaText').value.trim(), cta_button: $('ctaBtn').value.trim(), cta_style: ctaStyle,
+  cta_bg: $('ctaBg').value, cta_fg: $('ctaFg').value, cta_btn: $('ctaBtnBg').value, cta_btn_fg: $('ctaBtnFg').value,
+  focus_x: ctaEdit?.focus_x, focus_y: ctaEdit?.focus_y,
+});
 function ctaRefresh() {
-  $('ctaPrev').textContent = ''; $('ctaPrev').append(ctaPreview(ctaDraft()));
+  const src = ctaFileUrl || (ctaEdit?.image_path ? imgUrl(ctaEdit.image_path) : '');
+  $('ctaPrev').textContent = ''; $('ctaPrev').append(ctaPreview(ctaDraft(), src));
   for (const b of $('ctaStyles').children) b.classList.toggle('sel', b.dataset.s === ctaStyle);
+  $('ctaImgRow').hidden = ctaStyle !== 'image';
+  $('ctaImgName').textContent = ctaFile ? ctaFile.name : src ? 'Картинка выбрана' : 'Картинка не выбрана';
 }
+function ctaSetColors(c) { $('ctaBg').value = c.bg; $('ctaFg').value = c.fg; $('ctaBtnBg').value = c.btn; $('ctaBtnFg').value = c.btnfg; }
 function openCta(l) {
-  ctaEdit = l || null; ctaStyle = l?.cta_style || 'blue';
+  ctaEdit = l || null; ctaStyle = l?.cta_style === 'image' ? 'image' : 'text'; ctaFile = null;
+  if (ctaFileUrl) URL.revokeObjectURL(ctaFileUrl); ctaFileUrl = '';
   $('ctaHead').textContent = l ? 'Изменить CTA-блок' : 'Новый CTA-блок';
   $('ctaTitle').value = l?.title || ''; $('ctaText').value = l?.cta_text || ''; $('ctaBtn').value = l?.cta_button || ''; $('ctaUrl').value = l?.url || '';
+  ctaSetColors({ bg: isHex(l?.cta_bg) ? l.cta_bg : CTA_DEF.bg, fg: isHex(l?.cta_fg) ? l.cta_fg : CTA_DEF.fg, btn: isHex(l?.cta_btn) ? l.cta_btn : CTA_DEF.btn, btnfg: isHex(l?.cta_btn_fg) ? l.cta_btn_fg : CTA_DEF.btnfg });
   $('ctaErr').textContent = '';
   const box = $('ctaStyles'); box.textContent = '';
   for (const [k, n] of CTA_STYLES) box.append(el('button', { class: 'sw', type: 'button', 'data-s': k, text: n, onclick: () => { ctaStyle = k; ctaRefresh(); } }));
+  const pr = $('ctaPresets'); pr.textContent = '';
+  for (const p of CTA_PRESETS) {
+    const b = el('button', { class: 'pre', type: 'button', title: 'Готовая палитра', onclick: () => { ctaSetColors({ bg: p[0], fg: p[1], btn: p[2], btnfg: p[3] }); ctaRefresh(); } });
+    b.style.background = p[0]; b.style.color = p[1]; b.style.boxShadow = `inset 0 0 0 1.5px rgba(0,0,0,.12), inset -14px 0 0 ${p[2]}`; b.textContent = 'Aa';
+    pr.append(b);
+  }
   ctaRefresh(); $('ctaModal').hidden = false; document.body.style.overflow = 'hidden';
 }
-function closeCta() { $('ctaModal').hidden = true; document.body.style.overflow = ''; ctaEdit = null; }
-for (const id of ['ctaTitle', 'ctaText', 'ctaBtn']) $(id).addEventListener('input', ctaRefresh);
+function closeCta() { $('ctaModal').hidden = true; document.body.style.overflow = ''; ctaEdit = null; if (ctaFileUrl) URL.revokeObjectURL(ctaFileUrl); ctaFileUrl = ''; ctaFile = null; }
+for (const id of ['ctaTitle', 'ctaText', 'ctaBtn', 'ctaBg', 'ctaFg', 'ctaBtnBg', 'ctaBtnFg']) $(id).addEventListener('input', ctaRefresh);
+$('ctaReset').addEventListener('click', () => { ctaSetColors(CTA_DEF); ctaRefresh(); });
+$('ctaPick').addEventListener('click', () => $('ctaFile').click());
+$('ctaFile').addEventListener('change', () => {
+  const f = $('ctaFile').files[0]; if (!f) return;
+  ctaFile = f; if (ctaFileUrl) URL.revokeObjectURL(ctaFileUrl); ctaFileUrl = URL.createObjectURL(f); ctaRefresh();
+});
 $('ctaNew').addEventListener('click', () => { if (!curId) { toast('Сначала создайте проект', true); return; } openCta(null); });
 $('ctaCancel').addEventListener('click', closeCta);
 $('ctaModal').addEventListener('pointerdown', (e) => { if (e.target === $('ctaModal')) closeCta(); });
@@ -294,15 +329,20 @@ $('ctaSave').addEventListener('click', async () => {
   const d = ctaDraft(), url = $('ctaUrl').value.trim();
   if (!d.title) { $('ctaErr').textContent = 'Введите заголовок'; return; }
   if (!/^https?:\/\/\S+$/i.test(url)) { $('ctaErr').textContent = 'Нужна ссылка вида https://…'; return; }
-  const fields = { title: d.title.slice(0, 120), url, cta_style: d.cta_style, cta_text: d.cta_text || null, cta_button: d.cta_button || null };
+  if (d.cta_style === 'image' && !ctaFile && !ctaEdit?.image_path) { $('ctaErr').textContent = 'Выберите картинку или переключитесь на «Текст»'; return; }
+  const fields = { title: d.title.slice(0, 120), url, cta_style: d.cta_style, cta_text: d.cta_text || null, cta_button: d.cta_button || null,
+    cta_bg: d.cta_bg, cta_fg: d.cta_fg, cta_btn: d.cta_btn, cta_btn_fg: d.cta_btn_fg };
   $('ctaSave').disabled = true;
   try {
+    let oldImg = null;
+    if (ctaFile) { fields.image_path = await uploadImage(ctaFile); Object.assign(fields, await defaultFocus(ctaFile)); oldImg = ctaEdit?.image_path || null; }
     if (ctaEdit) { await patch(ctaEdit, fields); }
     else {
       const minPos = links.length ? links[0].position : 1;
       const [row] = await api('/rest/v1/links', { method: 'POST', headers: { Prefer: 'return=representation' }, body: { ...fields, kind: 'cta', project_id: curId, position: minPos - 1, created_by: emailToLogin(me) } });
       links.unshift(row);
     }
+    if (oldImg) api(`/storage/v1/object/${BUCKET}/${oldImg}`, { method: 'DELETE' }).catch(() => {});
     renderCards(); closeCta(); toast('Блок сохранён');
   } catch (e) { $('ctaErr').textContent = e.message; } finally { $('ctaSave').disabled = false; }
 });

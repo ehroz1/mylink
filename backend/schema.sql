@@ -256,3 +256,14 @@ begin
 end $$;
 revoke all on function public.reset_stats(uuid) from public, anon;
 grant execute on function public.reset_stats(uuid) to authenticated;
+
+-- ===== Оформление страницы: цвета и фон-картинка =====
+alter table public.settings
+  add column if not exists page_bg text check (page_bg ~ '^#[0-9a-fA-F]{6}$'),
+  add column if not exists text_color text check (text_color ~ '^#[0-9a-fA-F]{6}$'),
+  add column if not exists pill_bg text check (pill_bg ~ '^#[0-9a-fA-F]{6}$'),
+  add column if not exists pill_fg text check (pill_fg ~ '^#[0-9a-fA-F]{6}$'),
+  add column if not exists card_bg text check (card_bg ~ '^#[0-9a-fA-F]{6}$'),
+  add column if not exists bg_image text;
+update storage.buckets set allowed_mime_types = array['image/webp','image/jpeg','image/png','image/svg+xml'] where id = 'covers';
+-- page_data() отдаёт эти поля в settings (актуальная версия — в базе)

@@ -108,6 +108,20 @@
         <h2>Ссылки</h2>
         <label class="chk"><input type="checkbox" id="sNewTab"> Открывать материалы в новой вкладке <small>Действует для всех проектов сразу.</small></label>
       </div>
+      <div class="panel form" id="themeBox">
+        <h2>Оформление</h2>
+        <div class="tprev" id="tPrev"><span class="tp-h">Что нового<br>почитать</span><span class="tp-pill" id="tpPill">weproject.media</span><span class="tp-card">Заголовок статьи</span></div>
+        <div class="colors c5">
+          <label>Фон страницы<input type="color" id="tBg"></label>
+          <label>Заголовок<input type="color" id="tText"></label>
+          <label>Плашка<input type="color" id="tPill"></label>
+          <label>Текст плашки<input type="color" id="tPillFg"></label>
+          <label>Карточки<input type="color" id="tCard"></label>
+        </div>
+        <div class="row"><button class="btn ghost sm" type="button" id="tImgPick">Фон: фото или SVG</button><button class="btn ghost sm danger" type="button" id="tImgDel" hidden>Убрать фон-картинку</button><span class="hint" id="tImgName"></span><input type="file" id="tImgFile" accept="image/*,.svg" hidden></div>
+        <div class="row"><button class="btn primary" type="button" id="tSave">Сохранить оформление</button><button class="btn ghost" type="button" id="tReset">Сбросить к стандартным</button><span class="hint" id="tMsg"></span></div>
+        <small class="muted">Картинка заменяет цвет фона и растягивается на весь экран. Цвет текста карточек подбирается сам.</small>
+      </div>
       <form class="panel form" id="pageForm">
         <h2>Шапка страницы</h2>
         <label>Заголовок

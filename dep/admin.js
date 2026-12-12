@@ -422,9 +422,9 @@ async function loadBitmap(blob) {
   });
 }
 // Ужимаем до 1100px по ширине и кодируем в WebP (или JPEG, если браузер не умеет WebP)
-async function compress(blob) {
+async function compress(blob, maxW = 1100) {
   const bmp = await loadBitmap(blob);
-  const w = bmp.width, h = bmp.height, k = Math.min(1, 1100 / w);
+  const w = bmp.width, h = bmp.height, k = Math.min(1, maxW / w);
   const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
   c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
   const toBlob = (type, q) => new Promise((r) => c.toBlob(r, type, q));
@@ -432,8 +432,13 @@ async function compress(blob) {
   if (!out || out.type !== 'image/webp') out = await toBlob('image/jpeg', 0.86);
   return { blob: out, ext: out.type === 'image/webp' ? 'webp' : 'jpg' };
 }
-async function uploadImage(blob) {
-  const { blob: out, ext } = await compress(blob);
+async function uploadImage(blob, maxW) {
+  if (blob.type === 'image/svg+xml' || /\.svg$/i.test(blob.name || '')) {
+    const path = `${crypto.randomUUID()}.svg`;
+    await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'POST', raw: true, body: blob, headers: { 'Content-Type': 'image/svg+xml', 'cache-control': 'max-age=31536000' } });
+    return path;
+  }
+  const { blob: out, ext } = await compress(blob, maxW);
   const path = `${crypto.randomUUID()}.${ext}`;
   await api(`/storage/v1/object/${BUCKET}/${path}`, { method: 'POST', raw: true, body: out, headers: { 'Content-Type': out.type, 'cache-control': 'max-age=31536000' } });
   return path;
@@ -573,7 +578,47 @@ async function loadSettings() {
   $('sNewTab').checked = s.new_tab !== false;
   $('sTitle').value = s.title.split('|').map((x) => x.trim()).join('\n');
   $('sSite').value = s.site; $('sSiteUrl').value = s.site_url;
+  theme.path = s.bg_image || null; theme.file = null; theme.fileUrl = '';
+  setTheme({ bg: s.page_bg || T_DEF.bg, tx: s.text_color || T_DEF.tx, pill: s.pill_bg || T_DEF.pill, pillfg: s.pill_fg || T_DEF.pillfg, card: s.card_bg || T_DEF.card });
 }
+
+/* ---------- оформление ---------- */
+const T_DEF = { bg: '#ededed', tx: '#0b0b0c', pill: '#3d7bfa', pillfg: '#ffffff', card: '#ffffff' };
+const theme = { path: null, file: null, fileUrl: '' };
+const T_IDS = { bg: 'tBg', tx: 'tText', pill: 'tPill', pillfg: 'tPillFg', card: 'tCard' };
+function setTheme(c) { for (const k in T_IDS) $(T_IDS[k]).value = c[k]; themePreview(); }
+function themePreview() {
+  const p = $('tPrev'), v = (k) => $(T_IDS[k]).value;
+  p.style.setProperty('--pbg', v('bg')); p.style.setProperty('--ptx', v('tx')); p.style.setProperty('--ppill', v('pill')); p.style.setProperty('--ppillfg', v('pillfg')); p.style.setProperty('--pcard', v('card'));
+  const n = parseInt(v('card').slice(1), 16), L = (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255;
+  p.style.setProperty('--pcardfg', L > 0.55 ? '#0b0b0c' : '#ffffff');
+  const src = theme.fileUrl || (theme.path ? imgUrl(theme.path) : '');
+  p.style.backgroundImage = src ? `url("${src}")` : '';
+  $('tImgDel').hidden = !src;
+  $('tImgName').textContent = theme.file ? theme.file.name : theme.path ? 'Фон-картинка задана' : '';
+}
+for (const id of Object.values(T_IDS)) $(id).addEventListener('input', themePreview);
+$('tImgPick').addEventListener('click', () => $('tImgFile').click());
+$('tImgFile').addEventListener('change', () => {
+  const f = $('tImgFile').files[0]; if (!f) return;
+  theme.file = f; if (theme.fileUrl) URL.revokeObjectURL(theme.fileUrl); theme.fileUrl = URL.createObjectURL(f); themePreview();
+});
+$('tImgDel').addEventListener('click', () => { theme.file = null; if (theme.fileUrl) URL.revokeObjectURL(theme.fileUrl); theme.fileUrl = ''; theme.path = null; themePreview(); });
+$('tReset').addEventListener('click', () => { theme.file = null; theme.fileUrl = ''; theme.path = null; setTheme(T_DEF); $('tMsg').textContent = 'Нажмите «Сохранить оформление»'; });
+$('tSave').addEventListener('click', async () => {
+  const btn = $('tSave'); btn.disabled = true; $('tMsg').textContent = '';
+  try {
+    const [cur] = await api('/rest/v1/settings?select=bg_image&id=eq.1');
+    const old = cur?.bg_image || null;
+    let path = theme.path;
+    if (theme.file) path = await uploadImage(theme.file, 1800);
+    const v = (k) => $(T_IDS[k]).value;
+    await api('/rest/v1/settings?id=eq.1', { method: 'PATCH', body: { page_bg: v('bg'), text_color: v('tx'), pill_bg: v('pill'), pill_fg: v('pillfg'), card_bg: v('card'), bg_image: path, updated_at: new Date().toISOString() } });
+    if (old && old !== path) api(`/storage/v1/object/${BUCKET}/${old}`, { method: 'DELETE' }).catch(() => {});
+    theme.path = path; theme.file = null; if (theme.fileUrl) URL.revokeObjectURL(theme.fileUrl); theme.fileUrl = ''; themePreview();
+    $('tMsg').textContent = 'Сохранено ✓'; toast('Оформление обновлено');
+  } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
+});
 $('pageForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const title = $('sTitle').value.split(/\n+/).map((x) => x.trim()).filter(Boolean).join('|');

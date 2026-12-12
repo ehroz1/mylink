@@ -149,3 +149,11 @@ input[type=color]{padding:3px;height:44px;border-radius:10px;cursor:pointer}
 .presets{display:flex;gap:8px;flex:1;flex-wrap:wrap}
 .pre{appearance:none;border:0;width:46px;height:34px;border-radius:9px;cursor:pointer;font-weight:700;font-size:13px;padding:0 14px 0 0}
 @media (max-width:420px){.colors{grid-template-columns:repeat(2,1fr)}}
+
+/* оформление страницы */
+.colors.c5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:520px){.colors.c5{grid-template-columns:repeat(3,1fr)}}
+.tprev{--pbg:#ededed;--ptx:#0b0b0c;--ppill:#3d7bfa;--ppillfg:#fff;--pcard:#fff;--pcardfg:#0b0b0c;border-radius:16px;padding:18px;background:var(--pbg) center/cover no-repeat;display:grid;gap:10px;justify-items:start}
+.tp-h{font-weight:800;text-transform:uppercase;letter-spacing:-.03em;line-height:1;font-size:26px;color:var(--ptx)}
+.tp-pill{background:var(--ppill);color:var(--ppillfg);font-weight:700;padding:6px 16px 8px;border-radius:20px;font-size:20px;transform:rotate(-1.5deg)}
+.tp-card{background:var(--pcard);color:var(--pcardfg);border-radius:12px;padding:12px 14px;font-weight:650;width:100%}

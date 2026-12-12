@@ -207,6 +207,7 @@ function renderCards() {
 }
 
 function cardEl(l, i) {
+  if (l.kind === 'cta') return ctaItemEl(l, i);
   const pic = el('div', { class: 'pic' });
   if (l.image_path) {
     const im = el('img', { src: imgUrl(l.image_path), alt: '', loading: 'lazy' });
@@ -243,6 +244,68 @@ function cardEl(l, i) {
   const item = el('article', { class: 'item', 'data-id': l.id }, pic, el('div', { class: 'body' }, ttl, src, acts));
   return item;
 }
+/* ---------- CTA-блоки ---------- */
+const CTA_STYLES = [['blue', 'Синий'], ['dark', 'Тёмный'], ['gradient', 'Градиент'], ['sand', 'Песок'], ['minimal', 'Минимал']];
+function ctaPreview(d) {
+  const st = CTA_STYLES.some(([k]) => k === d.cta_style) ? d.cta_style : 'blue';
+  const a = el('div', { class: 'cta cta--' + st });
+  a.append(el('span', { class: 'cta__t', text: d.title || 'Заголовок блока' }));
+  if (d.cta_text) a.append(el('span', { class: 'cta__d', text: d.cta_text }));
+  const b = el('span', { class: 'cta__b', text: st === 'minimal' && !d.cta_button ? '→' : d.cta_button || 'Подробнее' });
+  if (st === 'minimal' && d.cta_button) b.classList.add('txt');
+  a.append(b); return a;
+}
+function ctaItemEl(l, i) {
+  const mk = (txt, title, fnc, dis, cls = '') => el('button', { class: 'ico ' + cls, title, 'aria-label': title, text: txt, disabled: dis ? '' : false, onclick: fnc });
+  const host = (() => { try { return new URL(l.url).hostname.replace(/^www\./, ''); } catch { return l.url; } })();
+  return el('article', { class: 'item cta-item', 'data-id': l.id },
+    el('div', { class: 'ctabox' }, ctaPreview(l)),
+    el('div', { class: 'body' },
+      el('div', { class: 'tag', text: `CTA-блок · №${i + 1}` }),
+      el('div', { class: 'src' }, el('a', { href: l.url, target: '_blank', rel: 'noopener', text: host + ' ↗' })),
+      el('div', { class: 'acts' },
+        mk('↑', 'Выше', () => move(l, -1), i === 0), mk('↓', 'Ниже', () => move(l, 1), i === links.length - 1),
+        mk('⤒', 'В начало', () => move(l, 'top'), i === 0),
+        mk('Изменить', 'Изменить блок', () => openCta(l)), mk('Удалить', 'Удалить', () => remove(l), false, 'del'))));
+}
+let ctaEdit = null, ctaStyle = 'blue';
+const ctaDraft = () => ({ title: $('ctaTitle').value.trim(), cta_text: $('ctaText').value.trim(), cta_button: $('ctaBtn').value.trim(), cta_style: ctaStyle });
+function ctaRefresh() {
+  $('ctaPrev').textContent = ''; $('ctaPrev').append(ctaPreview(ctaDraft()));
+  for (const b of $('ctaStyles').children) b.classList.toggle('sel', b.dataset.s === ctaStyle);
+}
+function openCta(l) {
+  ctaEdit = l || null; ctaStyle = l?.cta_style || 'blue';
+  $('ctaHead').textContent = l ? 'Изменить CTA-блок' : 'Новый CTA-блок';
+  $('ctaTitle').value = l?.title || ''; $('ctaText').value = l?.cta_text || ''; $('ctaBtn').value = l?.cta_button || ''; $('ctaUrl').value = l?.url || '';
+  $('ctaErr').textContent = '';
+  const box = $('ctaStyles'); box.textContent = '';
+  for (const [k, n] of CTA_STYLES) box.append(el('button', { class: 'sw', type: 'button', 'data-s': k, text: n, onclick: () => { ctaStyle = k; ctaRefresh(); } }));
+  ctaRefresh(); $('ctaModal').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeCta() { $('ctaModal').hidden = true; document.body.style.overflow = ''; ctaEdit = null; }
+for (const id of ['ctaTitle', 'ctaText', 'ctaBtn']) $(id).addEventListener('input', ctaRefresh);
+$('ctaNew').addEventListener('click', () => { if (!curId) { toast('Сначала создайте проект', true); return; } openCta(null); });
+$('ctaCancel').addEventListener('click', closeCta);
+$('ctaModal').addEventListener('pointerdown', (e) => { if (e.target === $('ctaModal')) closeCta(); });
+$('ctaSave').addEventListener('click', async () => {
+  const d = ctaDraft(), url = $('ctaUrl').value.trim();
+  if (!d.title) { $('ctaErr').textContent = 'Введите заголовок'; return; }
+  if (!/^https?:\/\/\S+$/i.test(url)) { $('ctaErr').textContent = 'Нужна ссылка вида https://…'; return; }
+  const fields = { title: d.title.slice(0, 120), url, cta_style: d.cta_style, cta_text: d.cta_text || null, cta_button: d.cta_button || null };
+  $('ctaSave').disabled = true;
+  try {
+    if (ctaEdit) { await patch(ctaEdit, fields); }
+    else {
+      const minPos = links.length ? links[0].position : 1;
+      const [row] = await api('/rest/v1/links', { method: 'POST', headers: { Prefer: 'return=representation' }, body: { ...fields, kind: 'cta', project_id: curId, position: minPos - 1, created_by: emailToLogin(me) } });
+      links.unshift(row);
+    }
+    renderCards(); closeCta(); toast('Блок сохранён');
+  } catch (e) { $('ctaErr').textContent = e.message; } finally { $('ctaSave').disabled = false; }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('ctaModal').hidden) closeCta(); });
+
 const busy = (id, on) => document.querySelector(`.item[data-id="${id}"]`)?.classList.toggle('busy', on);
 
 async function patch(l, fields) {
@@ -433,7 +496,7 @@ $('addBtn').addEventListener('click', async () => {
   const worker = async () => {
     while (next < urls.length) {
       const i = next++, u = urls[i], r = rows[i];
-      if (links.some((x) => sameUrl(x.url, u))) { r.skip('Уже есть в списке'); continue; }
+      if (links.some((x) => x.kind !== 'cta' && sameUrl(x.url, u))) { r.skip('Уже есть в списке'); continue; }
       try {
         const d = await fn('fetch-article', { url: u });
         let image_path = null, focus = { focus_x: 50, focus_y: 35 };

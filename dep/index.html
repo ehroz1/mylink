@@ -10,6 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0b0c'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/fonts.css">
+<link rel="stylesheet" href="../assets/cta.css">
 <link rel="stylesheet" href="admin.css">
 </head>
 <body>
@@ -68,6 +69,11 @@
           <span class="hint">Новые материалы встанут в начало списка</span>
         </div>
         <ul class="status" id="status"></ul>
+      </div>
+
+      <div class="panel add">
+        <div class="row between"><div><div class="lbl">CTA-блок</div><span class="hint">Призыв к действию между статьями: заголовок, текст и кнопка</span></div>
+        <button class="btn primary sm" id="ctaNew">+ Добавить CTA</button></div>
       </div>
 
       <div class="listhead"><h2>На странице <span id="count" class="count"></span></h2><button class="btn ghost sm danger" id="delAll" hidden>Удалить все материалы</button></div>
@@ -159,6 +165,24 @@
     <div class="row end">
       <button class="btn ghost" id="frameCancel">Отмена</button>
       <button class="btn primary" id="frameSave">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="modal" id="ctaModal" hidden>
+  <div class="modal__box">
+    <h3 id="ctaHead">CTA-блок</h3>
+    <div class="styles" id="ctaStyles"></div>
+    <div class="ctaprev" id="ctaPrev"></div>
+    <label>Заголовок<input id="ctaTitle" maxlength="120" placeholder="Например: Подпишитесь на рассылку"></label>
+    <label>Текст <small>необязательно</small><textarea id="ctaText" rows="2" maxlength="300" placeholder="Пара слов о том, что получит читатель"></textarea></label>
+    <label>Текст кнопки <small>необязательно</small><input id="ctaBtn" maxlength="40" placeholder="Подробнее"></label>
+    <label>Ссылка<input id="ctaUrl" type="url" inputmode="url" placeholder="https://"></label>
+    <p class="err" id="ctaErr" role="alert"></p>
+    <div class="row end">
+      <button class="btn ghost" id="ctaCancel">Отмена</button>
+      <button class="btn primary" id="ctaSave">Сохранить</button>
     </div>
   </div>
 </div>

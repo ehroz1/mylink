@@ -10,6 +10,7 @@
 <meta property="og:title" content="Что нового почитать на сайте">
 <link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%233d7bfa'/%3E%3Cpath d='M9 11h14M9 16h14M9 21h8' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/cta.css">
 <style>
 @font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:Onest;font-weight:400 900;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -48,6 +49,7 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
   animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms);
 }
 .card:active{transform:scale(.985)}
+.cta{animation:rise .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*60ms)}
 .card__pic{display:block;position:relative;aspect-ratio:943/405;background:#dfe3ea;overflow:hidden}
 .card__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card__title{
@@ -68,7 +70,7 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
 .more svg{width:20px;height:20px}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
 @media (prefers-reduced-motion:reduce){.more{animation:none}}
-@media (prefers-reduced-motion:reduce){.card{animation:none}.card,.pill{transition:none}.sk .card__pic,.sk i{animation:none}}
+@media (prefers-reduced-motion:reduce){.card,.cta{animation:none}.card,.pill{transition:none}.sk .card__pic,.sk i{animation:none}}
 @media (hover:hover){.card:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}.pill:hover{transform:rotate(-1.5deg) scale(1.03)}}
 </style>
 </head>
@@ -113,7 +115,23 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
     const list = $('list'); list.textContent = '';
     const links = data.links || [];
     if (!links.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Скоро здесь появятся материалы'; list.append(p); return; }
+    const mkCta = (l, i) => {
+      const a = document.createElement('a');
+      const st = ['blue', 'dark', 'gradient', 'sand', 'minimal'].includes(l.cta_style) ? l.cta_style : 'blue';
+      a.className = 'cta cta--' + st; a.href = l.url; a.rel = 'noopener';
+      if (s.new_tab !== false) a.target = '_blank';
+      a.style.setProperty('--i', Math.min(i, 8));
+      if (l.id) a.addEventListener('click', () => stat('click', l.id));
+      const sp = (c, t) => { const e = document.createElement('span'); e.className = c; e.textContent = t; return e; };
+      a.append(sp('cta__t', typo(l.title)));
+      if (l.cta_text) a.append(sp('cta__d', l.cta_text));
+      const b = sp('cta__b', st === 'minimal' && !l.cta_button ? '→' : (l.cta_button || 'Подробнее'));
+      if (st === 'minimal' && l.cta_button) b.classList.add('txt');
+      a.append(b);
+      return a;
+    };
     links.forEach((l, i) => {
+      if (l.kind === 'cta') { list.append(mkCta(l, i)); return; }
       const a = document.createElement('a');
       a.className = 'card'; a.href = l.url; a.rel = 'noopener';
       if (s.new_tab !== false) a.target = '_blank';

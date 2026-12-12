@@ -217,3 +217,12 @@ grant execute on function public.stats(uuid, int) to authenticated;
 
 grant select, insert, update, delete on public.projects to authenticated;
 grant select on public.events to authenticated;
+
+-- ===== CTA-блоки =====
+alter table public.links add column if not exists kind text not null default 'link' check (kind in ('link','cta'));
+alter table public.links add column if not exists cta_style text not null default 'blue' check (cta_style in ('blue','dark','gradient','sand','minimal'));
+alter table public.links add column if not exists cta_text text check (char_length(cta_text) <= 300);
+alter table public.links add column if not exists cta_button text check (char_length(cta_button) <= 40);
+alter table public.links drop constraint if exists links_project_url_key;
+create unique index if not exists links_project_url_uq on public.links (project_id, url) where kind = 'link';
+-- page_data() и stats() дополнены полями kind/cta_* (актуальные версии — в базе)

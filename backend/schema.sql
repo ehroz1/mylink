@@ -241,3 +241,18 @@ alter table public.links add column if not exists cta_fg text check (cta_fg ~ '^
 alter table public.links add column if not exists cta_btn text check (cta_btn ~ '^#[0-9a-fA-F]{6}$');
 alter table public.links add column if not exists cta_btn_fg text check (cta_btn_fg ~ '^#[0-9a-fA-F]{6}$');
 -- page_data() отдаёт и cta_bg/cta_fg/cta_btn/cta_btn_fg (актуальная версия — в базе)
+
+-- ===== Сброс статистики (только владелец) =====
+create or replace function public.reset_stats(p_project uuid default null) returns bigint
+language plpgsql security definer set search_path = '' as $$
+declare n bigint;
+begin
+  if not exists (select 1 from public.staff s where s.email = lower(auth.jwt() ->> 'email') and s.role = 'owner') then
+    raise exception 'forbidden';
+  end if;
+  delete from public.events where p_project is null or project_id = p_project;
+  get diagnostics n = row_count;
+  return n;
+end $$;
+revoke all on function public.reset_stats(uuid) from public, anon;
+grant execute on function public.reset_stats(uuid) to authenticated;

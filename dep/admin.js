@@ -119,6 +119,7 @@ async function start() {
   $('tabs').querySelector('[data-tab=links]').click();
   $('meLogin').textContent = emailToLogin(me);
   $('staffBox').hidden = !isOwner;
+  $('stReset').hidden = !isOwner;
   try { localStorage.setItem('wl:nostat', '1'); } catch { /* ок */ }
   await loadProjects();
   await Promise.all([loadLinks(), loadSettings()]);
@@ -615,6 +616,12 @@ async function renderStats() {
   fill($('stLinks'), d.links, (r) => r.title, (r) => r.clicks);
   fill($('stProjects'), d.projects, (r) => r.name + (r.id === activeId ? ' ●' : ''), (r) => `${r.views} / ${r.clicks}`);
 }
+$('stReset').addEventListener('click', async () => {
+  const pid = $('stProj').value || null, name = pid ? `проекта «${projects.find((p) => p.id === pid)?.name}»` : 'ВСЕХ проектов';
+  if (!confirm(`Сбросить статистику ${name}?\n\nПросмотры и клики будут удалены без возможности восстановления.`)) return;
+  try { const n = await api('/rest/v1/rpc/reset_stats', { method: 'POST', body: { p_project: pid } }); toast(`Статистика сброшена (записей: ${n})`); await renderStats(); }
+  catch (e) { toast(e.message === 'forbidden' ? 'Сбрасывать может только владелец' : e.message, true); }
+});
 $('stProj').addEventListener('change', () => renderStats().catch((e) => toast(e.message, true)));
 $('stDays').addEventListener('change', () => renderStats().catch((e) => toast(e.message, true)));
 

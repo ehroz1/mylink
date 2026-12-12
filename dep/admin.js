@@ -138,6 +138,7 @@ window.addEventListener('focus', () => { if (!$('app').hidden && !$('tab-links')
 function renderCards() {
   const box = $('cards'); box.textContent = '';
   $('count').textContent = links.length ? `· ${links.length}` : '';
+  $('delAll').hidden = !links.length;
   $('emptyHint').hidden = links.length > 0;
   links.forEach((l, i) => box.append(cardEl(l, i)));
 }
@@ -225,6 +226,21 @@ async function remove(l) {
     links = links.filter((x) => x !== l); renderCards(); toast('Удалено');
   } catch (e) { toast(e.message, true); busy(l.id, false); }
 }
+
+async function removeAll() {
+  const n = links.length; if (!n) return;
+  if (!confirm(`Удалить ВСЕ материалы (${n})?\n\nСтраница станет пустой. Это нельзя отменить.`)) return;
+  if (!confirm('Точно удалить всё? Подтвердите ещё раз.')) return;
+  const btn = $('delAll'); btn.disabled = true;
+  try {
+    const paths = links.map((x) => x.image_path).filter(Boolean);
+    await api('/rest/v1/links?id=not.is.null', { method: 'DELETE' });
+    links = []; renderCards(); toast('Все материалы удалены');
+    for (let i = 0; i < paths.length; i += 50)
+      api(`/storage/v1/object/${BUCKET}`, { method: 'DELETE', body: { prefixes: paths.slice(i, i + 50) } }).catch(() => {});
+  } catch (e) { toast(e.message, true); } finally { btn.disabled = false; }
+}
+$('delAll').addEventListener('click', removeAll);
 
 /* ---------- картинки ---------- */
 async function loadBitmap(blob) {

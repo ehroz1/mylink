@@ -120,7 +120,7 @@ $('tabs').addEventListener('click', (e) => {
   for (const x of $('tabs').children) x.classList.toggle('on', x === b);
   for (const t of ['links', 'page', 'account']) $('tab-' + t).hidden = t !== b.dataset.tab;
 });
-$('openSite').href = location.pathname.replace(/admin\/?(index\.html)?$/, '');
+$('openSite').href = location.pathname.replace(/dep\/?(index\.html)?$/, '');
 
 /* ---------- ссылки: загрузка и список ---------- */
 async function loadLinks() {

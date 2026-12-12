@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: https://azemnjewvgsepozbgcav.supabase.co; font-src 'self'; connect-src https://azemnjewvgsepozbgcav.supabase.co; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#ededed">
 <title>we-link · админка</title>
@@ -83,8 +84,8 @@
       <form class="panel form" id="pwForm" autocomplete="off">
         <h2>Мой пароль</h2>
         <p class="muted">Вы вошли как <b id="meLogin"></b></p>
-        <label>Новый пароль<input id="pw1" type="password" minlength="8" autocomplete="new-password" required></label>
-        <label>Повторите<input id="pw2" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Новый пароль (от 12 символов)<input id="pw1" type="password" minlength="12" autocomplete="new-password" required></label>
+        <label>Повторите<input id="pw2" type="password" minlength="12" autocomplete="new-password" required></label>
         <div class="row"><button class="btn primary">Сменить пароль</button><span class="hint" id="pwMsg"></span></div>
       </form>
 
@@ -97,7 +98,7 @@
           <h2>Новый сотрудник</h2>
           <label>Логин<input id="nuLogin" autocapitalize="none" spellcheck="false" placeholder="например, anna" required></label>
           <label>Пароль
-            <span class="inline"><input id="nuPass" minlength="8" required><button type="button" class="btn ghost sm" id="genPass">Сгенерировать</button></span>
+            <span class="inline"><input id="nuPass" minlength="12" required><button type="button" class="btn ghost sm" id="genPass">Сгенерировать</button></span>
           </label>
           <div class="row"><button class="btn primary">Создать доступ</button><span class="hint" id="nuMsg"></span></div>
           <div class="cred" id="cred" hidden>

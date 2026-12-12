@@ -70,3 +70,20 @@ grant all on public.staff, public.links, public.settings to service_role;
 grant select on public.links, public.settings to anon, authenticated;
 grant insert, update, delete on public.links to authenticated;
 grant update on public.settings to authenticated;
+
+-- Усиление защиты
+create or replace function public.block_foreign_email_change() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  if new.email is distinct from old.email
+     and not exists (select 1 from public.staff s where s.email = lower(new.email)) then
+    raise exception 'Смена почты запрещена';
+  end if;
+  return new;
+end $$;
+create trigger block_foreign_email_change before update of email on auth.users
+  for each row execute function public.block_foreign_email_change();
+
+alter table public.links add constraint links_url_http check (url ~* '^https?://');
+alter table public.settings add constraint settings_site_url_http check (site_url ~* '^https?://');
+alter table public.links add constraint links_title_len check (char_length(title) between 1 and 500);

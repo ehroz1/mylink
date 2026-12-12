@@ -3,7 +3,7 @@
 Мобильная страница «Что нового почитать на сайте» + админка, где коллеги добавляют ссылки на статьи: заголовок и обложка подтягиваются сами.
 
 - Страница: **https://we-link.picta.cc/**
-- Админка: **https://we-link.picta.cc/admin/** (логин + пароль)
+- Админка: **https://we-link.picta.cc/dep/** (логин + пароль)
 
 ## Как это устроено
 
@@ -35,7 +35,7 @@
 
 ```
 index.html            публичная страница
-admin/                админка (index.html, admin.js, admin.css)
+dep/                  админка (index.html, admin.js, admin.css)
 assets/config.js      адрес Supabase и публикуемый ключ (не секрет)
 backend/schema.sql    схема базы и правила доступа (RLS)
 backend/functions/    исходники edge-функций

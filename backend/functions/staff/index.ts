@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
       if (!/^[a-z0-9._-]{2,32}$/.test(login)) throw new HttpError(400, "Логин: 2–32 символа, латиница, цифры, . _ -");
     };
     const checkPassword = () => {
-      if (typeof body.password !== "string" || body.password.length < 8) throw new HttpError(400, "Пароль — минимум 8 символов");
+      if (typeof body.password !== "string" || body.password.length < 12) throw new HttpError(400, "Пароль — минимум 12 символов");
     };
     const findUser = async () => {
       const { data, error } = await admin.auth.admin.listUsers({ page: 1, perPage: 1000 });

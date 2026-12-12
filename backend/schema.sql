@@ -87,3 +87,30 @@ create trigger block_foreign_email_change before update of email on auth.users
 alter table public.links add constraint links_url_http check (url ~* '^https?://');
 alter table public.settings add constraint settings_site_url_http check (site_url ~* '^https?://');
 alter table public.links add constraint links_title_len check (char_length(title) between 1 and 500);
+
+-- ===== Ограничение попыток входа (функция login) =====
+alter table public.staff add column if not exists pw_hash text;
+
+create table if not exists public.login_attempts (
+  id bigint generated always as identity primary key,
+  ip text not null,
+  login text not null,
+  at timestamptz not null default now()
+);
+create index if not exists login_attempts_at_idx on public.login_attempts (at);
+create index if not exists login_attempts_login_idx on public.login_attempts (login, at);
+create index if not exists login_attempts_ip_idx on public.login_attempts (ip, at);
+alter table public.login_attempts enable row level security; -- без политик: доступ только у service_role
+grant all on public.login_attempts to service_role;
+
+create or replace function public.set_staff_password(p_login text, p_password text) returns void
+language sql security definer set search_path = '' as $$
+  update public.staff set pw_hash = extensions.crypt(p_password, extensions.gen_salt('bf', 10)) where login = lower(p_login);
+$$;
+create or replace function public.verify_staff_password(p_login text, p_password text) returns boolean
+language sql security definer set search_path = '' as $$
+  select coalesce((select s.pw_hash is not null and s.pw_hash = extensions.crypt(p_password, s.pw_hash)
+                   from public.staff s where s.login = lower(p_login)), false);
+$$;
+revoke all on function public.set_staff_password(text,text), public.verify_staff_password(text,text) from public, anon, authenticated;
+grant execute on function public.set_staff_password(text,text), public.verify_staff_password(text,text) to service_role;

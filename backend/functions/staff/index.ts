@@ -50,18 +50,21 @@ Deno.serve(async (req) => {
         checkLogin(); checkPassword();
         const { error: e1 } = await admin.from("staff").insert({ email, login, role: "editor" });
         if (e1) throw new HttpError(409, "Такой логин уже есть");
-        const { error: e2 } = await admin.auth.admin.createUser({ email, password: body.password, email_confirm: true });
+        // пароль в Supabase Auth — случайный и никому не известный; настоящий хранится у нас (см. функцию login)
+        const unusable = crypto.randomUUID() + crypto.randomUUID();
+        const { error: e2 } = await admin.auth.admin.createUser({ email, password: unusable, email_confirm: true });
         if (e2) {
           await admin.from("staff").delete().eq("email", email);
           throw new HttpError(400, e2.message);
         }
+        await admin.rpc("set_staff_password", { p_login: login, p_password: body.password });
         return json({ ok: true });
       }
       case "set_password": {
         checkLogin(); checkPassword();
-        const u = await findUser();
-        const { error } = await admin.auth.admin.updateUserById(u.id, { password: body.password });
-        if (error) throw new HttpError(400, error.message);
+        const { data: t } = await admin.from("staff").select("login").eq("email", email).maybeSingle();
+        if (!t) throw new HttpError(404, "Такого пользователя нет");
+        await admin.rpc("set_staff_password", { p_login: login, p_password: body.password });
         return json({ ok: true });
       }
       case "delete": {

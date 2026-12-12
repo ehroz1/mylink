@@ -23,6 +23,7 @@
     <label>Пароль<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
     <p class="err" id="lErr" role="alert"></p>
     <button class="btn primary big" type="submit">Войти</button>
+    <p class="muted small">Не получается войти? Напишите владельцу.</p>
   </form>
 </section>
 
@@ -84,6 +85,7 @@
       <form class="panel form" id="pwForm" autocomplete="off">
         <h2>Мой пароль</h2>
         <p class="muted">Вы вошли как <b id="meLogin"></b></p>
+        <label>Текущий пароль<input id="pw0" type="password" autocomplete="current-password" required></label>
         <label>Новый пароль (от 12 символов)<input id="pw1" type="password" minlength="12" autocomplete="new-password" required></label>
         <label>Повторите<input id="pw2" type="password" minlength="12" autocomplete="new-password" required></label>
         <div class="row"><button class="btn primary">Сменить пароль</button><span class="hint" id="pwMsg"></span></div>

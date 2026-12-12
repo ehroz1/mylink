@@ -109,3 +109,5 @@ textarea{resize:vertical;min-height:48px}
 @media (min-width:700px){
   .item{grid-template-columns:300px 1fr}
 }
+
+.small{font-size:13px;text-align:center}

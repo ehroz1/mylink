@@ -89,11 +89,16 @@ $('loginForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   const btn = e.submitter; btn.disabled = true; $('lErr').textContent = '';
   try {
-    const j = await authCall('token', { email: loginToEmail($('lLogin').value), password: $('lPass').value }, 'password');
-    saveSession(j); $('lPass').value = '';
+    const r = await fetch(`${BASE}/functions/v1/login`, {
+      method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', login: $('lLogin').value, password: $('lPass').value }),
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || !j.session) throw new Error(j.error || 'Не удалось войти, попробуйте позже');
+    saveSession(j.session); $('lPass').value = '';
     await start();
   } catch (err) {
-    $('lErr').textContent = err.status === 400 ? 'Неверный логин или пароль' : err.message;
+    $('lErr').textContent = err.message;
   } finally { btn.disabled = false; }
 });
 $('logout').addEventListener('click', () => { saveSession(null); showLogin(); });
@@ -108,6 +113,7 @@ async function start() {
     isOwner = await fn('staff', { action: 'list' }).then(() => true).catch(() => false);
   } catch (e) { saveSession(null); showLogin(e.message); return; }
   $('login').hidden = true; $('app').hidden = false;
+  $('tabs').querySelector('[data-tab=links]').click();
   $('meLogin').textContent = emailToLogin(me);
   $('staffBox').hidden = !isOwner;
   await Promise.all([loadLinks(), loadSettings()]);
@@ -395,8 +401,8 @@ $('pwForm').addEventListener('submit', async (e) => {
   e.preventDefault();
   if ($('pw1').value !== $('pw2').value) { $('pwMsg').textContent = 'Пароли не совпадают'; return; }
   try {
-    await api('/auth/v1/user', { method: 'PUT', body: { password: $('pw1').value } });
-    $('pw1').value = $('pw2').value = ''; $('pwMsg').textContent = 'Пароль изменён ✓'; toast('Пароль изменён');
+    await api('/functions/v1/login', { method: 'POST', body: { action: 'change_password', old_password: $('pw0').value, new_password: $('pw1').value } });
+    $('pw0').value = $('pw1').value = $('pw2').value = ''; $('pwMsg').textContent = 'Пароль изменён ✓'; toast('Пароль изменён');
   } catch (err) { $('pwMsg').textContent = ''; toast(err.message, true); }
 });
 

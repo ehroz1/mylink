@@ -117,7 +117,7 @@ body{font-family:Onest,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;colo
     if (!links.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = 'Скоро здесь появятся материалы'; list.append(p); return; }
     const mkCta = (l, i) => {
       const a = document.createElement('a');
-      const st = ['blue', 'dark', 'gradient', 'sand', 'minimal'].includes(l.cta_style) ? l.cta_style : 'blue';
+      const st = ['blue', 'dark', 'minimal'].includes(l.cta_style) ? l.cta_style : 'blue';
       a.className = 'cta cta--' + st; a.href = l.url; a.rel = 'noopener';
       if (s.new_tab !== false) a.target = '_blank';
       a.style.setProperty('--i', Math.min(i, 8));

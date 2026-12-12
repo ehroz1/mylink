@@ -236,6 +236,7 @@ function cardEl(l, i) {
     mk('↑', 'Выше', () => move(l, -1), i === 0),
     mk('↓', 'Ниже', () => move(l, 1), i === links.length - 1),
     mk('⤒', 'В начало', () => move(l, 'top'), i === 0),
+    mk('⤓', 'В самый низ', () => move(l, 'bottom'), i === links.length - 1),
     mk('Кадр', 'Положение кадра', () => openFrame(l), !l.image_path),
     mk('Фото', 'Загрузить своё фото', () => pickPhoto(l)),
     mk('↻', 'Обновить заголовок и обложку из статьи', () => refresh(l)),
@@ -245,7 +246,7 @@ function cardEl(l, i) {
   return item;
 }
 /* ---------- CTA-блоки ---------- */
-const CTA_STYLES = [['blue', 'Синий'], ['dark', 'Тёмный'], ['gradient', 'Градиент'], ['sand', 'Песок'], ['minimal', 'Минимал']];
+const CTA_STYLES = [['blue', 'Синий'], ['dark', 'Тёмный'], ['minimal', 'Минимал']];
 function ctaPreview(d) {
   const st = CTA_STYLES.some(([k]) => k === d.cta_style) ? d.cta_style : 'blue';
   const a = el('div', { class: 'cta cta--' + st });
@@ -266,6 +267,7 @@ function ctaItemEl(l, i) {
       el('div', { class: 'acts' },
         mk('↑', 'Выше', () => move(l, -1), i === 0), mk('↓', 'Ниже', () => move(l, 1), i === links.length - 1),
         mk('⤒', 'В начало', () => move(l, 'top'), i === 0),
+    mk('⤓', 'В самый низ', () => move(l, 'bottom'), i === links.length - 1),
         mk('Изменить', 'Изменить блок', () => openCta(l)), mk('Удалить', 'Удалить', () => remove(l), false, 'del'))));
 }
 let ctaEdit = null, ctaStyle = 'blue';
@@ -320,6 +322,7 @@ async function move(l, dir) {
   const i = links.indexOf(l);
   let pos;
   if (dir === 'top') pos = links[0].position - 1;
+  else if (dir === 'bottom') pos = links[links.length - 1].position + 1;
   else {
     const j = i + dir;
     if (j < 0 || j >= links.length) return;

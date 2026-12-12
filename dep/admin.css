@@ -141,8 +141,7 @@ select{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding
 .sw{appearance:none;border:2px solid transparent;border-radius:12px;height:44px;cursor:pointer;font-size:11px;font-weight:700;padding:0}
 .sw.sel{border-color:var(--blue);box-shadow:0 0 0 2px #fff inset}
 .sw[data-s=blue]{background:#3d7bfa;color:#fff}.sw[data-s=dark]{background:#0b0b0c;color:#fff}
-.sw[data-s=gradient]{background:linear-gradient(135deg,#3d7bfa,#7c5cf5,#ec4899);color:#fff}
-.sw[data-s=sand]{background:#f4e6c3;color:#0b0b0c}.sw[data-s=minimal]{background:#fff;color:#0b0b0c;border-color:var(--line)}
+.sw[data-s=minimal]{background:#fff;color:#0b0b0c;border-color:var(--line)}
 .sw[data-s=minimal].sel{border-color:var(--blue)}
 .item.cta-item .ctabox{padding:12px;background:var(--bg)}
 .item.cta-item .ctabox .cta{pointer-events:none}

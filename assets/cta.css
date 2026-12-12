@@ -11,13 +11,7 @@
 .cta--dark{background:#0b0b0c}
 .cta--dark .cta__b{background:#3d7bfa;color:#fff}
 
-.cta--gradient{background:linear-gradient(135deg,#3d7bfa 0%,#7c5cf5 55%,#ec4899 100%)}
-.cta--gradient::after{content:"";position:absolute;right:-12%;top:-30%;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
-.cta--gradient .cta__b{background:#fff;color:#0b0b0c}
 
-.cta--sand{background:#f4e6c3;color:#0b0b0c}
-.cta--sand .cta__d{opacity:.7}
-.cta--sand .cta__b{background:#0b0b0c;color:#fff}
 
 /* минималистичный: без заливки, строка с круглой стрелкой */
 .cta--minimal{background:transparent;color:#0b0b0c;border-radius:0;padding:calc(30*var(--u)) calc(6*var(--u));display:grid;grid-template-columns:1fr auto;column-gap:calc(24*var(--u));align-items:center;border-top:1.5px solid rgba(0,0,0,.14);border-bottom:1.5px solid rgba(0,0,0,.14)}
